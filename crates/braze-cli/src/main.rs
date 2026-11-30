@@ -1218,6 +1218,8 @@ async fn build_engine(
     .with_best_of_n(config.best_of_n)
     .with_textual_rescue_enabled(!config.disable_textual_tool_call_rescue)
     .with_max_turn_iterations(config.max_turn_iterations as usize)
+    // Nota de "anunciaste y no hiciste" — off salvo config explícita.
+    .with_announcement_nudge(config.enable_announcement_nudge)
     .with_planner_max_tokens(config.planner_max_tokens)
     // C′.1: providers con más stubs que este umbral quedan detrás del
     // meta-tool search_tools (el caso objetivo: gateways MCP grandes).

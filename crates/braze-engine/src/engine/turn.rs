@@ -312,6 +312,7 @@ impl Engine {
         // confirma que el modelo no va a salir del pozo solo.
         const MAX_EMPTY_ROUND_RETRIES: u32 = 2;
         let mut empty_round_retries: u32 = 0;
+        let mut announcement_nudges: u32 = 0;
         // Recuperación de un desborde de contexto: una vez por turno, si
         // el backend rechaza el request porque el prompt no cabe, se
         // compacta a la fuerza y se repite la ronda. Sin esto, el 400 de
@@ -838,12 +839,42 @@ impl Engine {
                     });
                 }
                 // Final response: no further tool calls requested.
+                let announced = (self.announcement_nudge
+                    && any_tool_calls_this_turn
+                    && announcement_nudges < MAX_ANNOUNCEMENT_NUDGES)
+                    .then(|| unfulfilled_announcement(&text_buffer))
+                    .flatten();
                 self.append_and_notify(
                     session,
                     &AgentEvent::AssistantText { text: text_buffer },
                     observer,
                 )
                 .await?;
+                // "Anunciaste y no hiciste": el texto anuncia el paso
+                // siguiente pero la ronda no trae la tool call, así que el
+                // paso nunca correría. Se le dice al modelo y se le da la
+                // ronda (ver `Engine::with_announcement_nudge`).
+                if let Some(step) = announced {
+                    announcement_nudges += 1;
+                    let text = format!(
+                        "Your last message announced a next step (\"{step}\") but contained \
+                         no tool call, so the turn would end here and that step would never \
+                         run. If you meant to do it, make the tool call now. If you are \
+                         actually finished, reply with the final answer for the user."
+                    );
+                    tracing::info!(round, attempt = announcement_nudges, "announced a step without a tool call; granting another round");
+                    self.append_and_notify(
+                        session,
+                        &AgentEvent::HarnessNote {
+                            kind: "announced_not_done".to_string(),
+                            text: text.clone(),
+                        },
+                        observer,
+                    )
+                    .await?;
+                    self.turn_harness_notes.lock().unwrap().push(text);
+                    continue;
+                }
 
                 // Verification gate (H2,
                 // docs/verification-lever-design-2026-07-22.md): before
@@ -1464,6 +1495,62 @@ async fn run_verification(config: &VerificationConfig) -> Result<(), String> {
     Err(capped)
 }
 
+/// Si `text` termina anunciando un paso que el modelo va a dar ("Reviso el
+/// `.venv` y cómo se invoca el script.", "Lo busco.", "Let me check the
+/// logs."), devuelve esa última oración. Heurística acotada a propósito:
+/// solo textos cortos (una respuesta final de verdad suele ser larga), sin
+/// pregunta al usuario al final, y con un marcador de intención en primera
+/// persona al comienzo de la última oración. Un falso positivo cuesta una
+/// ronda en que el modelo responde "ya terminé"; un falso negativo deja el
+/// comportamiento de siempre.
+pub(super) fn unfulfilled_announcement(text: &str) -> Option<String> {
+    const MAX_CHARS: usize = 600;
+    const OPENERS: &[&str] = &[
+        "voy a ", "vamos a ", "ahora ", "primero ", "luego ", "después ", "a continuación",
+        "procedo", "let me ", "i'll ", "i will ", "now i", "next, i", "next i", "i'm going to",
+        "first, i", "first i",
+    ];
+    // Primera persona del presente, el "anuncio" típico en español.
+    const VERBS: &[&str] = &[
+        "reviso", "verifico", "busco", "corro", "agrego", "edito", "regenero", "instalo",
+        "ejecuto", "compruebo", "miro", "leo", "pruebo", "arreglo", "corrijo", "implemento",
+        "actualizo", "creo", "escribo", "compilo", "retomo", "inspecciono", "confirmo",
+        "examino", "investigo", "chequeo", "repito", "lanzo", "genero", "calculo",
+    ];
+    let text = text.trim();
+    if text.is_empty() || text.chars().count() > MAX_CHARS || text.ends_with('?') {
+        return None;
+    }
+    // La última oración: lo que sigue al último ". ", "! " o salto de
+    // línea (un punto dentro de `.venv` o `v1.2` no corta).
+    let body = text.trim_end_matches(['.', ':', '…', ' ']);
+    let start = [". ", "! ", "\n"]
+        .iter()
+        .filter_map(|sep| body.rfind(sep).map(|i| i + sep.len()))
+        .max()
+        .unwrap_or(0);
+    let last = body[start..].trim();
+    if last.is_empty() {
+        return None;
+    }
+    let lower = last.to_lowercase();
+    let lower = lower.trim_start_matches(['*', '-', ' ', '`']);
+    let first_word = lower
+        .split(|c: char| !c.is_alphanumeric() && c != '\'')
+        .find(|w| !w.is_empty())
+        .unwrap_or("");
+    // "Lo busco", "Los reviso": pronombre + verbo.
+    let second_word = lower
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| !w.is_empty())
+        .nth(1)
+        .unwrap_or("");
+    let pronoun_verb = matches!(first_word, "lo" | "la" | "los" | "las" | "le" | "les" | "me")
+        && VERBS.contains(&second_word);
+    let opens = OPENERS.iter().any(|o| lower.starts_with(o));
+    (opens || VERBS.contains(&first_word) || pronoun_verb).then(|| last.chars().take(160).collect())
+}
+
 #[cfg(test)]
 mod tests {
     use std::sync::Arc;
@@ -1493,6 +1580,77 @@ mod tests {
     use std::pin::Pin;
     use std::sync::atomic::Ordering;
     use tokio::sync::Mutex as AsyncMutex;
+
+    #[test]
+    fn recognizes_announcements_from_the_real_session() {
+        use super::unfulfilled_announcement as ann;
+        for text in [
+            "Agrego `parentesco` a la exportación. Primero verifico el .venv y el rango de valores.",
+            "Los datos en disco son anteriores a mi edición: falta regenerar `personas.csv` con `parentesco`. Reviso el `.venv` y cómo se invoca el script.",
+            "El directorio del censo no existe en esa ruta. Lo busco.",
+            "The build failed. Let me check the logs.",
+            "Voy a correr los tests:",
+        ] {
+            assert!(ann(text).is_some(), "{text}");
+        }
+        for text in [
+            "Listo: los 44 tests pasan y el subcomando `export` quedó commiteado.",
+            "¿Quieres que lo commitee?",
+            "El script falló porque falta duckdb en el entorno.",
+            "",
+        ] {
+            assert_eq!(ann(text), None, "{text}");
+        }
+        let long = format!("{} Reviso el resto.", "Resumen. ".repeat(80));
+        assert_eq!(ann(&long), None, "a long final report is not an announcement");
+    }
+
+    fn announced_turn_model() -> ScriptedModel {
+        let call = |id: &str| {
+            vec![
+                CompletionEvent::ToolCallRequested {
+                    id: id.to_string(),
+                    name: "echo".to_string(),
+                    arguments: serde_json::json!({"text": id}),
+                },
+                CompletionEvent::Done,
+            ]
+        };
+        ScriptedModel::new(vec![
+            call("c1"),
+            vec![CompletionEvent::TextDelta("No está ahí. Lo busco.".to_string()), CompletionEvent::Done],
+            call("c2"),
+            vec![CompletionEvent::TextDelta("Listo, lo encontré.".to_string()), CompletionEvent::Done],
+        ])
+    }
+
+    /// Sesión del T430 (2026-11-30): el turno terminaba en "Lo busco."
+    #[tokio::test]
+    async fn an_announced_step_without_a_tool_call_gets_another_round() {
+        for (enabled, expected_calls) in [(true, 2), (false, 1)] {
+            let (store, dir) = temp_store();
+            let session = SessionId::new();
+            let invocations = Arc::new(AtomicU32::new(0));
+            let engine = Engine::new(
+                Box::new(announced_turn_model()),
+                ToolRegistry::new(vec![Box::new(EchoToolProvider::new(Arc::clone(&invocations)))]),
+                Arc::new(store),
+                Box::new(SimpleContextCompactor::default()),
+                Box::new(TestNotifier::new()),
+                "system prompt".to_string(),
+                1024,
+            )
+            .with_announcement_nudge(enabled);
+            engine.run_turn(&session, "busca", &mut NoopObserver).await.expect("turn converges");
+            assert_eq!(invocations.load(Ordering::SeqCst), expected_calls, "enabled={enabled}");
+            let events = FileSessionStore::new(dir.clone()).load(&session).await.unwrap();
+            let noted = events.iter().any(|e| {
+                matches!(e, AgentEvent::HarnessNote { kind, .. } if kind == "announced_not_done")
+            });
+            assert_eq!(noted, enabled);
+            let _ = tokio::fs::remove_dir_all(&dir).await;
+        }
+    }
 
     fn tool_call_then_done(name: &str) -> Vec<CompletionEvent> {
         vec![

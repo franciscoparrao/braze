@@ -744,6 +744,14 @@ pub struct Config {
     /// SLM; se promueve solo si su A/B lo valida.
     #[serde(default)]
     pub enable_task_list: bool,
+    /// Nota de "anunciaste y no hiciste" (2026-11-30): si el modelo cierra
+    /// una ronda con un texto que anuncia el paso siguiente ("Reviso el
+    /// `.venv`…", "Lo busco.") sin llamar ninguna herramienta, el harness
+    /// se lo dice y le da otra ronda en vez de terminar el turno. Vista 3
+    /// veces en una sesión del T430 con deepseek-v4.1-flash. OFF por
+    /// default, como toda palanca nueva: cambia lo que mide el bench.
+    #[serde(default)]
+    pub enable_announcement_nudge: bool,
     /// Gate de evidencia para cerrar tareas de la lista C′.2 — traducción
     /// barata de los *checkers* de Recuris (arXiv:2608.24876 § 2.2.3):
     /// `task_update(id, "done")` se rechaza salvo que una tool call del
@@ -927,6 +935,7 @@ impl Default for Config {
             references: Vec::new(),
             tool_search_threshold: default_tool_search_threshold(),
             enable_task_list: false,
+            enable_announcement_nudge: false,
             enable_task_evidence: false,
             enable_call_time_skills: false,
             enable_exploration: false,

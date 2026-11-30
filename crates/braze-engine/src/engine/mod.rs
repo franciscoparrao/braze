@@ -116,6 +116,10 @@ const UNPRODUCTIVE_REREAD_THRESHOLD: u32 = 4;
 /// de comando repetido. Tres deja pasar correr y volver a mirar una vez.
 const REPEATED_COMMAND_THRESHOLD: u32 = 3;
 
+/// Cuántas notas de "anunciaste y no hiciste" se dan por turno. Dos: si
+/// el modelo insiste en anunciar sin actuar, el turno termina como antes.
+const MAX_ANNOUNCEMENT_NUDGES: u32 = 2;
+
 /// A partir de cuántos fallos de `edit_file` sobre la MISMA ruta en un
 /// turno, sin edición exitosa intermedia, el interlock duro bloquea
 /// `write_file` sobre esa ruta (v9 L-10 — ver
@@ -172,6 +176,8 @@ pub struct Engine {
     /// tactical observation full regardless of age/size. See
     /// [`Engine::with_observation_collapse_enabled`] (`+ablate:no-prune`).
     observation_collapse_enabled: bool,
+    /// Ver [`Engine::with_announcement_nudge`].
+    announcement_nudge: bool,
     /// Gates tactical compaction entirely (both the event-count and the
     /// token-budget triggers) — see
     /// [`Engine::with_compaction_enabled`] (`+ablate:no-compaction`).
@@ -495,6 +501,7 @@ impl Engine {
             tactical_compaction_threshold: DEFAULT_TACTICAL_COMPACTION_THRESHOLD,
             tactical_full_observations: crate::history::TACTICAL_FULL_OBSERVATIONS,
             observation_collapse_enabled: true,
+            announcement_nudge: false,
             compaction_enabled: true,
             session_constraints: Vec::new(),
             max_turn_total_tokens: None,
@@ -577,6 +584,19 @@ impl Engine {
     /// Chainable, same shape as [`Engine::with_tactical_full_observations`].
     pub fn with_observation_collapse_enabled(mut self, enabled: bool) -> Self {
         self.observation_collapse_enabled = enabled;
+        self
+    }
+
+    /// Nota de "anunciaste y no hiciste": cuando un turno que ya usó
+    /// herramientas cierra una ronda con un texto corto que anuncia el
+    /// paso siguiente y ninguna tool call, el harness lo dice y da otra
+    /// ronda (hasta [`MAX_ANNOUNCEMENT_NUDGES`] por turno) en vez de tomar
+    /// el anuncio como respuesta final. Sesión real del T430
+    /// (2026-11-30, deepseek-v4.1-flash): tres turnos seguidos terminaron
+    /// en "Reviso el `.venv`…" / "Lo busco." y la persona tuvo que
+    /// preguntar "¿qué pasó?". Apagado por default.
+    pub fn with_announcement_nudge(mut self, enabled: bool) -> Self {
+        self.announcement_nudge = enabled;
         self
     }
 
