@@ -428,6 +428,34 @@ def section_study2_interleaved_extra(data, meta):
         print(f"| {t + 1} | " + " | ".join(cells) + " |")
 
 
+def section_study2_interleaved_aa(data, meta):
+    """Control A/A sin equivalencia, reproducibilidad con semilla compartida
+    y balance de posición del orden aleatorio (review blind b2, 2026-12-03)."""
+    print("\n### Re-corrida intercalada: control A/A, semilla y posición\n")
+    key = {a: {(r["task_id"], r["repetition"]): r for r in data[a]} for a in data}
+    pairs = sorted(key["baseline"])
+    same = lambda f: sum(key["baseline"][k][f] == key["empty"][k][f] for k in pairs)
+    print(f"- `baseline` y `empty` (prompt y semilla idénticos) coinciden en tokens de entrada en {same('input_tokens')} de {len(pairs)} pares, en rondas en {same('rounds')} y en la huella de resultado en {same('outcome_fingerprint')}.")
+    b = sum(key["empty"][k]["passed"] and not key["baseline"][k]["passed"] for k in pairs)
+    c = sum(key["baseline"][k]["passed"] and not key["empty"][k]["passed"] for k in pairs)
+    n = b + c
+    lo = stats.beta.ppf(0.025, b, n - b + 1) if b else 0.0
+    hi = stats.beta.ppf(0.975, b + 1, n - b) if b < n else 1.0
+    print(f"- empty − baseline: {b} vs {c} discordantes; IC 95 % exacto (Clopper-Pearson, condicional a {n} discordantes) de la diferencia en celdas: [{(2 * lo - 1) * n:+.1f}, {(2 * hi - 1) * n:+.1f}].")
+    blocks = defaultdict(list)
+    for e in meta["run_log"]:
+        blocks[(e["repetition"], e["task_id"])].append((e["index"], arm_of(e["backend"])))
+    first = {a: 0 for a in data}
+    pos_pass = defaultdict(int)
+    for (rep, task), v in blocks.items():
+        v.sort()
+        first[v[0][1]] += 1
+        for i, (_, a) in enumerate(v):
+            pos_pass[i] += key[a][(task, rep)]["passed"]
+    chi = stats.chisquare(list(first.values()))
+    print(f"- Primera posición del bloque: {first} (χ² contra uniforme, p = {chi.pvalue:.3f}); pases por posición 1/2/3: {[pos_pass[i] for i in range(3)]} de {len(blocks)}.")
+
+
 def fig1_points(path, by_exec):
     """Puntos de la figura 1: mismas cifras que section_economics (una sola fuente)."""
     import csv
@@ -477,6 +505,7 @@ if __name__ == "__main__":
     section_study2(s2i)
     section_study2_cluster(s2i)
     section_study2_interleaved_extra(s2i, meta)
+    section_study2_interleaved_aa(s2i, meta)
     section_noise_floor()
     print("\n## Inventario")
     section_ledger()

@@ -204,6 +204,12 @@ Deriva: mediana de s/ronda por tercio del sweep (orden del `run_log`) y brazo.
 | 2 | 34.5 (n=34) | 33.8 (n=34) | 33.4 (n=34) |
 | 3 | 30.2 (n=34) | 33.4 (n=34) | 33.4 (n=34) |
 
+### Re-corrida intercalada: control A/A, semilla y posición
+
+- `baseline` y `empty` (prompt y semilla idénticos) coinciden en tokens de entrada en 7 de 102 pares, en rondas en 19 y en la huella de resultado en 51.
+- empty − baseline: 10 vs 16 discordantes; IC 95 % exacto (Clopper-Pearson, condicional a 26 discordantes) de la diferencia en celdas: [-15.5, +4.9].
+- Primera posición del bloque: {'baseline': 23, 'empty': 34, 'seeded': 45} (χ² contra uniforme, p = 0.028); pases por posición 1/2/3: [74, 74, 70] de 102.
+
 ### Barrido del piso de ruido (2026-09-12)
 
 - Corridas: 95, aprobadas: 95, timeouts: 0.
