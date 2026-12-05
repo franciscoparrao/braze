@@ -111,6 +111,20 @@ const KNOWN_OVERRIDE_KEYS: &[&str] = &[
     "tool_search_threshold",
     // C′.2 — lista de tareas tipada (task_add/task_update).
     "enable_task_list",
+    // Nota de "anunciaste y no hiciste" (2026-11-30). Faltó aquí y en
+    // ConfigOverrides en a7f6a88: la clave del archivo se ignoraba.
+    "enable_announcement_nudge",
+    // Funcionaban por ConfigOverrides pero el archivo avisaba "clave no
+    // reconocida" (detectado por every_config_field_is_a_known_file_key).
+    "auto_judge",
+    "permission_mode",
+    "disable_syntactic_edit_gate",
+    "enable_edit_fence",
+    "enable_editor",
+    "enable_lead_summary",
+    "max_round_wall_clock_secs",
+    "max_turn_wall_clock_secs",
+    "ollama_prompt_tools",
     // Gate de evidencia para cerrar tareas (checkers de Recuris).
     "enable_task_evidence",
     // Recuris § 2.2.2 — skills inyectadas al redactar la tool call.
@@ -188,6 +202,45 @@ pub fn load_file(path: &Path) -> Result<Option<ConfigOverrides>, ConfigError> {
 
 #[cfg(test)]
 mod tests {
+
+    /// Toda clave de `Config` debe poder venir del archivo: en a7f6a88
+    /// `enable_announcement_nudge` existía en `Config` pero no en
+    /// `ConfigOverrides` ni aquí, y la clave del archivo se ignoraba sin
+    /// error (sesión del T430, 2026-12-04).
+    #[test]
+    fn every_config_field_is_a_known_file_key() {
+        let value = serde_json::to_value(crate::Config::default()).unwrap();
+        let missing: Vec<&String> = value
+            .as_object()
+            .unwrap()
+            .keys()
+            .filter(|k| !KNOWN_OVERRIDE_KEYS.contains(&k.as_str()))
+            .collect();
+        assert!(missing.is_empty(), "Config fields the file cannot set: {missing:?}");
+        let overridable = serde_json::to_value(crate::ConfigOverrides::default()).unwrap();
+        let not_overridable: Vec<&String> = value
+            .as_object()
+            .unwrap()
+            .keys()
+            .filter(|k| !overridable.as_object().unwrap().contains_key(k.as_str()))
+            .collect();
+        assert!(
+            not_overridable.is_empty(),
+            "Config fields missing from ConfigOverrides: {not_overridable:?}"
+        );
+    }
+
+    #[test]
+    fn the_announcement_nudge_is_read_from_the_file() {
+        let dir = std::env::temp_dir().join(format!("braze-cfg-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("config.json");
+        std::fs::write(&path, r#"{"enable_announcement_nudge": true}"#).unwrap();
+        let config =
+            crate::Config::load_with(Some(&path), std::iter::empty::<(String, String)>()).unwrap();
+        assert!(config.enable_announcement_nudge);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
     use super::*;
 
     #[test]

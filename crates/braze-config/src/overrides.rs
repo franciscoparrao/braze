@@ -180,10 +180,18 @@ pub struct ConfigOverrides {
     /// C′.2 — lista de tareas tipada (`BRAZE_ENABLE_TASK_LIST`).
     #[serde(default)]
     pub enable_task_list: Option<bool>,
+    /// Nota de "anunciaste y no hiciste"
+    /// (`BRAZE_ENABLE_ANNOUNCEMENT_NUDGE`).
+    #[serde(default)]
+    pub enable_announcement_nudge: Option<bool>,
     /// Gate de evidencia para cerrar tareas, checkers de Recuris
     /// (`BRAZE_ENABLE_TASK_EVIDENCE`).
     #[serde(default)]
     pub enable_task_evidence: Option<bool>,
+    /// Summary-por-lead en la compactación. Faltaba: el CLI lo lee de la
+    /// config, pero el archivo no podía fijarlo.
+    #[serde(default)]
+    pub enable_lead_summary: Option<bool>,
     /// Invocación call-time de skills, Recuris § 2.2.2
     /// (`BRAZE_ENABLE_CALL_TIME_SKILLS`).
     #[serde(default)]
@@ -491,6 +499,17 @@ impl ConfigOverrides {
                                 reason: e.to_string(),
                             })?;
                     overrides.enable_task_list = Some(parsed);
+                }
+                "ENABLE_ANNOUNCEMENT_NUDGE" => {
+                    let parsed =
+                        value
+                            .parse::<bool>()
+                            .map_err(|e| ConfigError::InvalidEnvValue {
+                                var: key.to_string(),
+                                value: value.to_string(),
+                                reason: e.to_string(),
+                            })?;
+                    overrides.enable_announcement_nudge = Some(parsed);
                 }
                 "ENABLE_TASK_EVIDENCE" => {
                     let parsed =

@@ -1308,8 +1308,14 @@ impl Config {
         if let Some(v) = overrides.enable_task_evidence {
             self.enable_task_evidence = v;
         }
+        if let Some(v) = overrides.enable_lead_summary {
+            self.enable_lead_summary = v;
+        }
         if let Some(v) = overrides.enable_call_time_skills {
             self.enable_call_time_skills = v;
+        }
+        if let Some(v) = overrides.enable_announcement_nudge {
+            self.enable_announcement_nudge = v;
         }
         if let Some(v) = overrides.enable_task_list {
             self.enable_task_list = v;
