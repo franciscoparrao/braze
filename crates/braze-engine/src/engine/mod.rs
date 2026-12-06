@@ -600,6 +600,24 @@ impl Engine {
         self
     }
 
+    /// Cuántas observaciones recientes quedan completas en esta sesión y
+    /// cuántas quedarían con el valor por defecto, escalado al contexto
+    /// del backend: `(efectivo, por_defecto)`. Un valor configurado no se
+    /// escala (lo necesita `+ablate:full-observations=N`), así que un 8 en
+    /// la config deja 8 donde el default de un backend en la nube es 50;
+    /// el CLI usa esto para avisarlo al arrancar (T430, 2026-11-27).
+    pub fn full_observations_window(&self) -> (usize, usize) {
+        let effective = context::effective_tactical_full_observations(
+            self.tactical_full_observations,
+            self.context_budget_tokens,
+        );
+        let default = context::effective_tactical_full_observations(
+            crate::history::TACTICAL_FULL_OBSERVATIONS,
+            self.context_budget_tokens,
+        );
+        (effective, default)
+    }
+
     /// Disables tactical compaction entirely — both the event-count and
     /// the token-budget triggers (E1 / `+ablate:no-compaction`,
     /// docs/AUDITORIA-2026-07-v6.md § roadmap). A long turn can then blow

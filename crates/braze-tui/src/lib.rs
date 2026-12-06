@@ -98,8 +98,9 @@ pub async fn run(
     engine_factory: EngineFactory,
     model_candidates: Vec<String>,
     skill_candidates: Vec<SkillCandidate>,
+    notices: Vec<String>,
 ) -> Result<(), TuiError> {
-    takeover_screen(&theme, &status_line);
+    takeover_screen(&theme, &status_line, &notices);
     let mut guard = terminal::setup()?;
     app::run(
         &mut guard.terminal,
@@ -147,7 +148,7 @@ pub async fn run(
 /// behavior — rather than failing startup. On a terminal too short to
 /// fit banner + viewport (see `takeover_target_row`), the reposition
 /// is skipped for the same reason.
-fn takeover_screen(theme: &Theme, status_line: &str) {
+fn takeover_screen(theme: &Theme, status_line: &str, notices: &[String]) {
     use std::io::Write;
 
     use crossterm::cursor::MoveTo;
@@ -155,7 +156,9 @@ fn takeover_screen(theme: &Theme, status_line: &str) {
 
     let mut stdout = std::io::stdout();
     let rows = crossterm::terminal::size().map(|(_cols, rows)| rows).ok();
-    let target = rows.and_then(|rows| takeover_target_row(rows, terminal::VIEWPORT_HEIGHT));
+    let banner_rows = BANNER_ROWS.saturating_add(u16::try_from(notices.len()).unwrap_or(u16::MAX));
+    let target =
+        rows.and_then(|rows| takeover_target_row(rows, terminal::VIEWPORT_HEIGHT, banner_rows));
 
     if let (Some(rows), Some(target)) = (rows, target) {
         // Soft clear: push the shell's screen into scrollback, then
@@ -165,10 +168,25 @@ fn takeover_screen(theme: &Theme, status_line: &str) {
         let _ = stdout.flush();
         let _ = execute!(stdout, MoveTo(0, 0));
         print_banner(theme, status_line);
+        print_notices(theme, notices);
         let _ = execute!(stdout, MoveTo(0, target));
         let _ = stdout.flush();
     } else {
         print_banner(theme, status_line);
+        print_notices(theme, notices);
+    }
+}
+
+/// Avisos de arranque (claves desconocidas del config, una ventana de
+/// observaciones achicada por un valor explícito) bajo el banner, en el
+/// color de advertencia: quedan en el scrollback, visibles toda la
+/// sesión, en vez de perderse en un log que la TUI no muestra.
+fn print_notices(theme: &Theme, notices: &[String]) {
+    use crossterm::style::Stylize;
+
+    let color = to_crossterm_color(theme.warning);
+    for notice in notices {
+        println!("  {}", format!("⚠ {notice}").with(color));
     }
 }
 
@@ -182,9 +200,9 @@ const BANNER_ROWS: u16 = 5;
 /// colliding, in which case the takeover is skipped entirely (a
 /// cramped-but-working layout beats a "fullscreen" one that overwrites
 /// its own banner).
-fn takeover_target_row(rows: u16, viewport_height: u16) -> Option<u16> {
+fn takeover_target_row(rows: u16, viewport_height: u16, banner_rows: u16) -> Option<u16> {
     let target = rows.checked_sub(viewport_height)?;
-    (target >= BANNER_ROWS).then_some(target)
+    (target >= banner_rows).then_some(target)
 }
 
 /// The icon renders in `theme.accent` — braze's identity color (see
@@ -255,13 +273,16 @@ mod tests {
     /// 13 rows skips the takeover instead of self-overwriting.
     #[test]
     fn takeover_target_row_leaves_room_for_the_banner_or_declines() {
-        assert_eq!(takeover_target_row(24, 8), Some(16));
+        assert_eq!(takeover_target_row(24, 8, BANNER_ROWS), Some(16));
         // Exactly banner + viewport: target row == BANNER_ROWS, still ok.
-        assert_eq!(takeover_target_row(13, 8), Some(5));
+        assert_eq!(takeover_target_row(13, 8, BANNER_ROWS), Some(5));
         // One row short: viewport would overlap the banner — decline.
-        assert_eq!(takeover_target_row(12, 8), None);
+        assert_eq!(takeover_target_row(12, 8, BANNER_ROWS), None);
         // Shorter than the viewport itself — decline, no underflow.
-        assert_eq!(takeover_target_row(5, 8), None);
+        assert_eq!(takeover_target_row(5, 8, BANNER_ROWS), None);
+        // Two notice lines push the banner to 7 rows.
+        assert_eq!(takeover_target_row(14, 8, BANNER_ROWS + 2), None);
+        assert_eq!(takeover_target_row(15, 8, BANNER_ROWS + 2), Some(7));
     }
 
     #[test]

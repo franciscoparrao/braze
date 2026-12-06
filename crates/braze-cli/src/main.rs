@@ -1486,6 +1486,22 @@ async fn run_permissions(
     Ok(())
 }
 
+/// Lo que conviene saber al arrancar: claves desconocidas del config y
+/// una ventana de observaciones completas más chica que el default del
+/// backend (`(efectiva, por_defecto)` de `Engine::full_observations_window`).
+fn startup_notices(config: &braze_config::Config, window: (usize, usize)) -> Vec<String> {
+    let mut notices = config.load_warnings.clone();
+    let (effective, default) = window;
+    if effective < default {
+        notices.push(format!(
+            "tactical_full_observations = {effective} deja {effective} observaciones completas; \
+             el valor por defecto para este backend es {default}. Un valor explícito no se escala \
+             con el contexto: quita la clave del config para usar el default."
+        ));
+    }
+    notices
+}
+
 async fn run() -> Result<(), CliError> {
     let cli = Cli::parse();
 
@@ -1714,6 +1730,16 @@ async fn run() -> Result<(), CliError> {
     )
     .await?;
 
+    // Avisos de arranque, visibles: un `warn!` de tracing no aparece con el
+    // nivel de log normal, y así pasaron inadvertidas una clave ignorada y
+    // una ventana de observaciones achicada (T430, 2026-11/12).
+    let notices = startup_notices(&config, engine.full_observations_window());
+    if !tui_mode {
+        for notice in &notices {
+            eprintln!("braze: aviso: {notice}");
+        }
+    }
+
     match cli.command {
         Command::Run {
             prompt,
@@ -1877,6 +1903,7 @@ async fn run() -> Result<(), CliError> {
                 engine_factory,
                 model_candidates,
                 skill_candidates,
+                notices,
             )
             .await?;
         }
@@ -2002,6 +2029,19 @@ async fn run() -> Result<(), CliError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn startup_notices_report_unknown_keys_and_a_shrunk_window() {
+        let mut config = braze_config::Config::default();
+        assert!(startup_notices(&config, (50, 50)).is_empty());
+        config.load_warnings.push("clave desconocida en x: `foo` (se ignora)".to_string());
+        let notices = startup_notices(&config, (8, 50));
+        assert_eq!(notices.len(), 2);
+        assert!(notices[0].contains("`foo`"));
+        assert!(notices[1].contains("deja 8") && notices[1].contains("es 50"));
+        // Una ventana más grande que el default es una decisión, no un aviso.
+        assert_eq!(startup_notices(&braze_config::Config::default(), (80, 50)).len(), 0);
+    }
 
     /// E′ I.6: outside a git repo the snapshot degrades to date + OS —
     /// best-effort by design, never a startup failure.

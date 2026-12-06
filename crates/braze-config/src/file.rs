@@ -159,7 +159,18 @@ const KNOWN_OVERRIDE_KEYS: &[&str] = &[
 /// callers should fall back to defaults and/or other layers. Any other I/O
 /// failure (permissions, etc.) or a file that exists but fails to parse as
 /// JSON is returned as `Err`.
+#[cfg(test)]
 pub fn load_file(path: &Path) -> Result<Option<ConfigOverrides>, ConfigError> {
+    Ok(load_file_reporting_unknown(path)?.map(|(overrides, _unknown)| overrides))
+}
+
+/// [`load_file`] más las claves del archivo que no se reconocieron, para
+/// que el CLI las muestre al arrancar: un `warn!` de tracing no se ve con
+/// el nivel de log normal, y así pasó inadvertida una palanca ignorada
+/// (2026-12-04).
+pub(crate) fn load_file_reporting_unknown(
+    path: &Path,
+) -> Result<Option<(ConfigOverrides, Vec<String>)>, ConfigError> {
     let contents = match std::fs::read_to_string(path) {
         Ok(contents) => contents,
         Err(source) if source.kind() == std::io::ErrorKind::NotFound => return Ok(None),
@@ -183,10 +194,12 @@ pub fn load_file(path: &Path) -> Result<Option<ConfigOverrides>, ConfigError> {
     // whole file over one bad key would be worse than the problem this
     // is trying to catch — but now at least logged, instead of vanishing
     // with zero trace.
+    let mut unknown = Vec::new();
     if let serde_json::Value::Object(map) = &value {
         for key in map.keys() {
             if !KNOWN_OVERRIDE_KEYS.contains(&key.as_str()) {
                 tracing::warn!(key = %key, path = ?path, "unrecognized config file key; ignored");
+                unknown.push(key.clone());
             }
         }
     }
@@ -197,11 +210,25 @@ pub fn load_file(path: &Path) -> Result<Option<ConfigOverrides>, ConfigError> {
             source,
         })?;
 
-    Ok(Some(overrides))
+    Ok(Some((overrides, unknown)))
 }
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn unknown_file_keys_become_load_warnings() {
+        let dir = std::env::temp_dir().join(format!("braze-cfg-unknown-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("config.json");
+        std::fs::write(&path, r#"{"enable_anouncement_nudge": true, "max_tokens": 100}"#).unwrap();
+        let config =
+            crate::Config::load_with(Some(&path), std::iter::empty::<(String, String)>()).unwrap();
+        assert_eq!(config.max_tokens, 100);
+        assert_eq!(config.load_warnings.len(), 1);
+        assert!(config.load_warnings[0].contains("`enable_anouncement_nudge`"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 
     /// Toda clave de `Config` debe poder venir del archivo: en a7f6a88
     /// `enable_announcement_nudge` existía en `Config` pero no en

@@ -752,6 +752,11 @@ pub struct Config {
     /// default, como toda palanca nueva: cambia lo que mide el bench.
     #[serde(default)]
     pub enable_announcement_nudge: bool,
+    /// Avisos de la carga (claves desconocidas del archivo) para que el
+    /// CLI los muestre al arrancar. No es configuración: no se serializa
+    /// ni se lee del archivo.
+    #[serde(skip)]
+    pub load_warnings: Vec<String>,
     /// Gate de evidencia para cerrar tareas de la lista C′.2 — traducción
     /// barata de los *checkers* de Recuris (arXiv:2608.24876 § 2.2.3):
     /// `task_update(id, "done")` se rechaza salvo que una tool call del
@@ -936,6 +941,7 @@ impl Default for Config {
             tool_search_threshold: default_tool_search_threshold(),
             enable_task_list: false,
             enable_announcement_nudge: false,
+            load_warnings: Vec::new(),
             enable_task_evidence: false,
             enable_call_time_skills: false,
             enable_exploration: false,
@@ -975,9 +981,15 @@ impl Config {
         let mut config = Config::default();
 
         if let Some(path) = config_file
-            && let Some(file_overrides) = file::load_file(path)?
+            && let Some((file_overrides, unknown)) = file::load_file_reporting_unknown(path)?
         {
             config.apply_overrides(file_overrides);
+            for key in unknown {
+                config.load_warnings.push(format!(
+                    "clave desconocida en {}: `{key}` (se ignora)",
+                    path.display()
+                ));
+            }
         }
 
         let env_overrides = ConfigOverrides::from_env(env_vars)?;

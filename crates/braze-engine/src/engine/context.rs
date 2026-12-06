@@ -962,6 +962,27 @@ mod tests {
     /// El transcript capea cada ítem con marcador visible, nunca corta
     /// mid-char, y ante exceso total conserva los eventos MÁS NUEVOS
     /// anteponiendo cuántos omitió ("no silent caps").
+
+    #[test]
+    fn the_full_observations_window_reports_an_unscaled_override() {
+        let build = || {
+            let (store, _dir) = temp_store();
+            Engine::new(
+                Box::new(ScriptedModel::new(vec![])),
+                ToolRegistry::new(vec![]),
+                Arc::new(store),
+                Box::new(SimpleContextCompactor::default()),
+                Box::new(TestNotifier::new()),
+                "system prompt".to_string(),
+                1024,
+            )
+        };
+        // Sin presupuesto de contexto (backend en la nube): default ×10.
+        assert_eq!(build().full_observations_window(), (50, 50));
+        assert_eq!(build().with_tactical_full_observations(8).full_observations_window(), (8, 50));
+        // Con el presupuesto chico de referencia (8K) no se escala.
+        assert_eq!(build().with_context_budget(6_000).full_observations_window(), (5, 5));
+    }
     #[test]
     fn lead_summary_transcript_caps_items_and_drops_oldest_with_a_marker() {
         let long = "x".repeat(LEAD_SUMMARY_ITEM_CAP_CHARS * 2);
