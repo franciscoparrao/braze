@@ -1510,13 +1510,30 @@ pub(super) fn unfulfilled_announcement(text: &str) -> Option<String> {
         "procedo", "let me ", "i'll ", "i will ", "now i", "next, i", "next i", "i'm going to",
         "first, i", "first i",
     ];
-    // Primera persona del presente, el "anuncio" típico en español.
+    // Primera persona del presente, el "anuncio" típico en español. Lista
+    // ampliada el 2026-12-06 con los finales reales del T430 que se
+    // escaparon ("Comparo clave por clave…", "La hago relativa al script y
+    // reviso `.gitignore`"). Los pasados ("revisé", "leí") no están: son
+    // resúmenes de lo hecho, no anuncios.
     const VERBS: &[&str] = &[
-        "reviso", "verifico", "busco", "corro", "agrego", "edito", "regenero", "instalo",
-        "ejecuto", "compruebo", "miro", "leo", "pruebo", "arreglo", "corrijo", "implemento",
-        "actualizo", "creo", "escribo", "compilo", "retomo", "inspecciono", "confirmo",
-        "examino", "investigo", "chequeo", "repito", "lanzo", "genero", "calculo",
+        "reviso", "verifico", "busco", "corro", "agrego", "añado", "edito", "regenero",
+        "instalo", "ejecuto", "compruebo", "miro", "leo", "pruebo", "arreglo", "corrijo",
+        "implemento", "actualizo", "creo", "escribo", "compilo", "retomo", "inspecciono",
+        "confirmo", "examino", "investigo", "chequeo", "repito", "lanzo", "relanzo",
+        "genero", "calculo", "recalculo", "comparo", "hago", "rehago", "aplico", "restauro",
+        "preparo", "ajusto", "elimino", "borro", "quito", "muevo", "copio", "descargo",
+        "abro", "valido", "mido", "analizo", "guardo", "sigo", "continúo", "intento",
+        "armo", "construyo", "renombro", "reemplazo", "separo", "reproduzco", "depuro",
+        "diagnostico", "consulto", "descarto", "anoto", "exporto", "importo", "reinicio",
+        "vuelvo", "traigo", "levanto", "subo", "extraigo",
     ];
+    // Fuera a propósito, aunque sean verbos: palabras que en una respuesta
+    // final suelen ser sustantivo, adjetivo o preposición ("bajo el
+    // umbral", "el paso 2", "el cambio", "el uso", "registro", "cargo",
+    // "filtro", "limpio").
+    // Cuántas palabras iniciales de la oración se miran: el verbo puede no
+    // abrirla ("La hago … y reviso"), pero un anuncio es corto.
+    const VERB_WINDOW: usize = 12;
     let text = text.trim();
     if text.is_empty() || text.chars().count() > MAX_CHARS || text.ends_with('?') {
         return None;
@@ -1535,20 +1552,22 @@ pub(super) fn unfulfilled_announcement(text: &str) -> Option<String> {
     }
     let lower = last.to_lowercase();
     let lower = lower.trim_start_matches(['*', '-', ' ', '`']);
-    let first_word = lower
-        .split(|c: char| !c.is_alphanumeric() && c != '\'')
-        .find(|w| !w.is_empty())
-        .unwrap_or("");
-    // "Lo busco", "Los reviso": pronombre + verbo.
-    let second_word = lower
+    let opens = OPENERS.iter().any(|o| lower.starts_with(o));
+    // Las palabras fuera de `código`: un nombre de archivo o de comando no
+    // es un verbo.
+    let prose: String = lower
+        .split('`')
+        .enumerate()
+        .filter(|(i, _)| i % 2 == 0)
+        .map(|(_, part)| part)
+        .collect::<Vec<_>>()
+        .join(" ");
+    let has_verb = prose
         .split(|c: char| !c.is_alphanumeric())
         .filter(|w| !w.is_empty())
-        .nth(1)
-        .unwrap_or("");
-    let pronoun_verb = matches!(first_word, "lo" | "la" | "los" | "las" | "le" | "les" | "me")
-        && VERBS.contains(&second_word);
-    let opens = OPENERS.iter().any(|o| lower.starts_with(o));
-    (opens || VERBS.contains(&first_word) || pronoun_verb).then(|| last.chars().take(160).collect())
+        .take(VERB_WINDOW)
+        .any(|w| VERBS.contains(&w));
+    (opens || has_verb).then(|| last.chars().take(160).collect())
 }
 
 #[cfg(test)]
@@ -1590,6 +1609,8 @@ mod tests {
             "El directorio del censo no existe en esa ruta. Lo busco.",
             "The build failed. Let me check the logs.",
             "Voy a correr los tests:",
+            "`bak1` es el estado previo al `--replace` (30 completadas). Comparo clave por clave para confirmar que no perdí nada más.",
+            "La hago relativa al script y reviso `.gitignore`.",
         ] {
             assert!(ann(text).is_some(), "{text}");
         }
@@ -1597,6 +1618,9 @@ mod tests {
             "Listo: los 44 tests pasan y el subcomando `export` quedó commiteado.",
             "¿Quieres que lo commitee?",
             "El script falló porque falta duckdb en el entorno.",
+            "Creé `/tmp/hola.txt` con el texto `hola` y lo leí de vuelta: el contenido es exactamente `hola`.",
+            "Resultado: TVD 0,0130 en 17 categorías, bajo el umbral.",
+            "ok",
             "",
         ] {
             assert_eq!(ann(text), None, "{text}");
