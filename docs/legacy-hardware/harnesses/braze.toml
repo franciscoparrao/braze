@@ -1,0 +1,12 @@
+name = "braze"
+command = ["~/bin/braze", "run", "{prompt}"]
+# Perfil limpio (equivalente al --bare de Claude Code): sin hooks, skills,
+# referencias, memoria ni instrucciones de operador. config.json en
+# ~/.config-braze-bare/braze/ con solo: default_backend = "zen",
+# zen_base_url = OpenCode Go, zen_model = "deepseek-v4.1-flash",
+# permission_mode = "auto". Sesiones aparte de las del operador.
+[env]
+XDG_CONFIG_HOME = "~/.config-braze-bare"
+XDG_DATA_HOME = "~/.local/share-braze-bare"
+[env_from_file]
+BRAZE_ZEN_API_KEY = "~/.config/braze/zen-key"

@@ -1,0 +1,12 @@
+name = "opencode"
+# --standalone: servidor privado hijo del cliente (arranca y muere con cada
+# corrida, como los procesos de los demás harnesses), en vez del servicio de
+# fondo compartido. --auto: aprueba los permisos no negados; sin él, una
+# petición de permiso deja `opencode run` esperando para siempre (corrida
+# del 2026-12-07: cuelgue de 900 s con 2 s de CPU).
+command = ["~/.opencode/bin/opencode", "run", "--standalone", "--auto", "--model", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+[env]
+# Configuración limpia: sin la compatibilidad con Claude Code (que carga
+# ~/.claude/CLAUDE.md y ~/.claude/skills) y sin autoactualización.
+OPENCODE_DISABLE_CLAUDE_CODE = "1"
+OPENCODE_DISABLE_AUTOUPDATE = "1"

@@ -1,0 +1,6 @@
+name = "codex"
+command = ["~/opt/codex/codex-x86_64-unknown-linux-musl", "exec", "--skip-git-repo-check", "-s", "workspace-write", "{prompt}"]
+[env]
+CODEX_HOME = "~/.codex-footprint"
+[env_from_file]
+OPENCODE_GO_API_KEY = "~/.config/braze/zen-key"

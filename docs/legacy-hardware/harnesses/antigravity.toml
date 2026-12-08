@@ -1,0 +1,2 @@
+name = "antigravity"
+command = ["~/.local/bin/agy", "--mode", "accept-edits", "--model", "gemini-4-carbon-low", "-p", "{prompt}"]

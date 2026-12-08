@@ -293,3 +293,45 @@ pre-registro):
    declarada en el pre-registro.
 3. Los hijos de los procesos auxiliares cuentan como herramientas
    (corregido tras esta corrida; antes no se recorrían).
+
+## 12. Cinco harnesses intercalados, mismo modelo en cuatro (2026-12-07)
+
+Agregado: `--interleave <seed>` ahora también intercala los harnesses
+externos (bloques repetición × tarea con permutación propia, `run_log` y
+checkpoint compartidos con los brazos de braze), y especificaciones `cli:`
+para los cinco en `docs/legacy-hardware/harnesses/` (ver su README):
+
+- **Claude Code** corre con `deepseek-v4.1-flash` por OpenCode Go usando la
+  API de Anthropic (`/messages`), en `--bare` (sin hooks, auto-memoria ni
+  `CLAUDE.md`) y con permisos acotados (`acceptEdits` + `Bash(cargo:*)`):
+  ya son **cuatro harnesses con el mismo modelo**. Antigravity sigue con
+  modelos de Google (comparación descriptiva).
+- **braze** con un perfil limpio (`~/.config-braze-bare`): sin hooks,
+  skills, referencias ni memoria.
+- **OpenCode** con `--standalone --auto` y `OPENCODE_DISABLE_CLAUDE_CODE=1`.
+
+Dos defectos de método encontrados y corregidos en el camino:
+
+1. `PWD` heredado: OpenCode toma el directorio del proyecto de `$PWD`, que
+   heredaba del bench; buscaba los archivos de la tarea en todo el home
+   (`grep -rl` sobre `/home`) y la corrida anterior terminó en timeout de
+   900 s. El adaptador fija `PWD` al sandbox. Los resultados previos de
+   OpenCode (secciones 10 y 11) quedan invalidados.
+2. Sin `--auto`, `opencode run` espera para siempre ante una petición de
+   permiso.
+
+Corrida (T430, `borrar_2_funciones`, una repetición, semilla de intercalado
+20261207; orden real: braze, Antigravity, Claude Code, Codex, OpenCode):
+
+| Harness | Modelo | Pasó | Pared | PSS harness | PSS herramientas | CPU total |
+|---|---|---|---|---|---|---|
+| braze | deepseek-v4.1-flash | sí | 32,9 s | **12 MB** | 138 MB | **0,68 s** |
+| Codex CLI | deepseek-v4.1-flash | sí | 33,3 s | 165 MB | 106 MB | 2,39 s |
+| Claude Code | deepseek-v4.1-flash | sí | 36,0 s | 190 MB | 19 MB | 4,92 s |
+| OpenCode | deepseek-v4.1-flash | sí | 30,3 s | 371 MB (cliente + servidor propio) | 121 MB | 10,59 s |
+| Antigravity | gemini-4-carbon-low | sí | 63,7 s | 352 MB | 146 MB | 4,31 s |
+
+Una tarea y una repetición: valida el instrumento, no es resultado. Con el
+mismo modelo, los cuatro tardan lo mismo en pared (30-36 s, dominado por
+el modelo), y la huella del cliente cambia en un orden de magnitud: memoria
+del harness 12 vs 165-371 MB, CPU 0,7 vs 2,4-10,6 s.

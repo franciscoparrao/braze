@@ -1,0 +1,9 @@
+name = "claude-code"
+command = ["~/.local/bin/claude", "--bare", "-p", "--model", "deepseek-v4.1-flash", "--permission-mode", "acceptEdits", "--allowedTools", "Bash(cargo:*)", "--", "{prompt}"]
+[env]
+ANTHROPIC_BASE_URL = "https://opencode.ai/zen/go"
+ANTHROPIC_CUSTOM_HEADERS = "x-opencode-session: 7e4c746c-a6c2-4e6e-b597-2cda25703103"
+ANTHROPIC_DEFAULT_HAIKU_MODEL = "deepseek-v4.1-flash"
+ANTHROPIC_DEFAULT_SONNET_MODEL = "deepseek-v4.1-flash"
+[env_from_file]
+ANTHROPIC_API_KEY = "~/.config/braze/zen-key"

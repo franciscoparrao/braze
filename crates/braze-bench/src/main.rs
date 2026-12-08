@@ -283,56 +283,55 @@ async fn main() -> ExitCode {
     std::process::exit(code);
 }
 
-/// Corre todas las tareas y repeticiones contra un harness externo
-/// (`bare-lead:` o `cli:`), con el mismo checkpoint y la misma forma de
-/// resultado que las filas de braze.
-async fn run_external_harness(
+/// Corre una unidad (harness externo, tarea, repetición) con el mismo
+/// checkpoint, la misma forma de resultado y el mismo `run_log` que los
+/// brazos de braze.
+#[allow(clippy::too_many_arguments)]
+async fn run_external_unit(
     harness: &dyn ExternalHarness,
-    tasks: &[task::TaskDef],
+    task: &task::TaskDef,
+    repetition: u32,
     repetitions: u32,
     task_timeout: std::time::Duration,
     checkpoint: &mut checkpoint::Checkpoint,
     results: &mut Vec<TaskResult>,
+    run_log: &mut Vec<metadata::RunLogEntry>,
 ) {
-    for task in tasks {
-        for repetition in 0..repetitions {
-            if repetitions > 1 {
-                println!(
-                    "-> {} :: {} (rep {}/{})",
-                    harness.name(),
-                    task.id,
-                    repetition + 1,
-                    repetitions
-                );
-            } else {
-                println!("-> {} :: {}", harness.name(), task.id);
-            }
-            let resumed = checkpoint
-                .resumed
-                .remove(&(harness.name(), task.id.clone(), repetition));
-            let run = match resumed {
-                Some(previous) => Ok(previous),
-                None => external::run_external_task(harness, task, repetition, task_timeout).await,
-            };
-            match run {
-                Ok(result) => results.push(result),
-                Err(err) => {
-                    eprintln!(
-                        "braze-bench: fallo irrecuperable corriendo '{}' contra '{}': {err}",
-                        task.id,
-                        harness.name()
-                    );
-                    results.push(harness_error_result(
-                        &harness.name(),
-                        task,
-                        repetition,
-                        &err,
-                    ));
-                }
-            }
-            checkpoint.record(results.last());
+    let name = harness.name();
+    if repetitions > 1 {
+        println!("-> {name} :: {} (rep {}/{})", task.id, repetition + 1, repetitions);
+    } else {
+        println!("-> {name} :: {}", task.id);
+    }
+    let key = (name.clone(), task.id.clone(), repetition);
+    let resumed = checkpoint.resumed.remove(&key);
+    let was_resumed = resumed.is_some();
+    let started_at = metadata::unix_ms_now();
+    let run = match resumed {
+        Some(previous) => Ok(previous),
+        None => external::run_external_task(harness, task, repetition, task_timeout).await,
+    };
+    let finished_at = metadata::unix_ms_now();
+    match run {
+        Ok(result) => results.push(result),
+        Err(err) => {
+            eprintln!("braze-bench: fallo irrecuperable corriendo '{}' contra '{name}': {err}", task.id);
+            results.push(harness_error_result(&name, task, repetition, &err));
         }
     }
+    checkpoint.record(results.last());
+    let original = was_resumed.then(|| checkpoint.resumed_run_log.remove(&key)).flatten();
+    let entry = metadata::RunLogEntry {
+        index: run_log.len() as u32,
+        backend: name,
+        task_id: task.id.clone(),
+        repetition,
+        started_at_unix_ms: original.as_ref().map_or(started_at, |e| e.started_at_unix_ms),
+        finished_at_unix_ms: original.as_ref().map_or(finished_at, |e| e.finished_at_unix_ms),
+        resumed: was_resumed,
+    };
+    checkpoint.record_run(&entry);
+    run_log.push(entry);
 }
 
 async fn run() -> Result<(), BenchError> {
@@ -831,21 +830,23 @@ async fn run() -> Result<(), BenchError> {
     // (docs/external-harness-baseline-design.md). Same sequential-on-purpose
     // reasoning as the `--backends` loop above; runs after it so a sweep
     // combining both never contends over the same Ollama models at once.
+    // Primero se construyen todos los harnesses externos; después corren
+    // según el plan: en serie (harness entero, después el siguiente) o, con
+    // `--interleave <seed>`, intercalados por bloques (repetición, tarea)
+    // con la misma lógica que los brazos de braze. El estudio de hardware
+    // de distintas épocas compara cinco harnesses `cli:` entre sí, y correr
+    // uno tras otro confundiría harness con el momento de la corrida.
+    let mut externals: Vec<(Box<dyn ExternalHarness>, Vec<String>)> = Vec::new();
     for raw_external in &cli.external {
         // `cli:<spec.toml>`: un agente de línea de comandos como subproceso,
         // con su huella medida (cli_harness.rs, resources.rs).
         if let Some(path) = raw_external.strip_prefix("cli:") {
-            let harness = match cli_harness::CliHarnessSpec::load(std::path::Path::new(path))
+            match cli_harness::CliHarnessSpec::load(std::path::Path::new(path))
                 .and_then(cli_harness::CliHarness::new)
             {
-                Ok(harness) => harness,
-                Err(err) => {
-                    eprintln!("braze-bench: omitiendo --external '{raw_external}': {err}");
-                    continue;
-                }
-            };
-            run_external_harness(&harness, &tasks, cli.repetitions, task_timeout, &mut checkpoint, &mut results)
-                .await;
+                Ok(harness) => externals.push((Box::new(harness), Vec::new())),
+                Err(err) => eprintln!("braze-bench: omitiendo --external '{raw_external}': {err}"),
+            }
             continue;
         }
         let Some(rest) = raw_external.strip_prefix("bare-lead:") else {
@@ -892,21 +893,39 @@ async fn run() -> Result<(), BenchError> {
         };
         let harness =
             bare_lead_baseline::BareLeadExecutor::new(lead, executor, spec.display_name(&config));
+        externals.push((Box::new(harness), spec.ollama_models(&config)));
+    }
 
-        for model in spec.ollama_models(&config) {
+    for (_, models) in &externals {
+        for model in models {
             if let Err(err) =
-                braze_model::warm_up_ollama_model(&config.ollama_base_url, &model).await
+                braze_model::warm_up_ollama_model(&config.ollama_base_url, model).await
             {
                 eprintln!("braze-bench: warm-up de '{model}' falló (se continúa igual): {err}");
             }
         }
-
-        run_external_harness(&harness, &tasks, cli.repetitions, task_timeout, &mut checkpoint, &mut results)
-            .await;
-
-        if !cli.no_ollama_stop {
-            for model in spec.ollama_models(&config) {
-                stop_ollama_model(&config.ollama_base_url, &model).await;
+    }
+    let external_plan = match cli.interleave {
+        Some(seed) => interleave::schedule(externals.len(), tasks.len(), cli.repetitions, seed),
+        None => interleave::arm_major(externals.len(), tasks.len(), cli.repetitions),
+    };
+    for (harness_index, task_index, repetition) in external_plan {
+        run_external_unit(
+            externals[harness_index].0.as_ref(),
+            &tasks[task_index],
+            repetition,
+            cli.repetitions,
+            task_timeout,
+            &mut checkpoint,
+            &mut results,
+            &mut run_log,
+        )
+        .await;
+    }
+    if !cli.no_ollama_stop {
+        for (_, models) in &externals {
+            for model in models {
+                stop_ollama_model(&config.ollama_base_url, model).await;
             }
         }
     }

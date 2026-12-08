@@ -113,6 +113,12 @@ impl ExternalHarness for CliHarness {
         command
             .args(self.args_for(&task.prompt))
             .current_dir(sandbox_dir)
+            // `PWD` también: varios harnesses (OpenCode, en Bun) toman el
+            // directorio del proyecto de esa variable y no del directorio
+            // real del proceso. Heredado del bench, OpenCode buscaba los
+            // archivos de la tarea en todo el home en vez del sandbox
+            // (T430, 2026-12-07).
+            .env("PWD", sandbox_dir)
             .envs(self.env.iter().map(|(k, v)| (k.as_str(), v.as_str())))
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
@@ -244,6 +250,16 @@ mod tests {
         assert_eq!(std::fs::read_to_string(dir.join("out.txt")).unwrap().trim(), "hola mundo");
         let usage = outcome.resources.expect("linux");
         assert!(usage.samples >= 2 && usage.peak_pss_kb > 0, "{usage:?}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[tokio::test]
+    async fn pwd_points_at_the_sandbox_not_at_the_bench() {
+        let dir = std::env::temp_dir().join(format!("braze-cli-pwd-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let harness = CliHarness::new(spec(&["sh", "-c", "printf %s \"$PWD\"", "{prompt}"])).unwrap();
+        let outcome = harness.run(&task("x"), &dir, Duration::from_secs(10)).await;
+        assert_eq!(std::path::Path::new(outcome.final_text.trim()), dir.as_path());
         let _ = std::fs::remove_dir_all(&dir);
     }
 
