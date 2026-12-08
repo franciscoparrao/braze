@@ -30,6 +30,8 @@ toml = { workspace = true }
 thiserror = { workspace = true }
 async-trait = { workspace = true }
 futures = { workspace = true }
+# /proc y getrusage para la huella de harnesses externos (resources.rs).
+libc = "0.2.189"
 # Igual que braze-cli: los binarios (y solo los binarios) instalan el
 # subscriber. Sin esto, RUST_LOG sobre un sweep no muestra nada — p.ej.
 # los eventos de rescate textual del engine, la señal que permite saber

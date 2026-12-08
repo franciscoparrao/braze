@@ -370,6 +370,11 @@ pub struct TaskResult {
     /// es dato — no usar para comparar sweeps viejos).
     #[serde(default)]
     pub passed_strict: bool,
+    /// Huella del harness (memoria, CPU, procesos) cuando se midió: hoy,
+    /// solo los harnesses externos corridos como subproceso
+    /// (`resources.rs`). Ausente en los JSON anteriores.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub resources: Option<crate::resources::ResourceUsage>,
 }
 
 /// Builds a [`TaskResult`] for a task that never got to run at all — the
@@ -438,6 +443,7 @@ pub fn harness_error_result(
         wall_time_ms: 0,
         passed: false,
         passed_strict: false,
+        resources: None,
     }
 }
 
@@ -855,6 +861,7 @@ pub fn compute_metrics(
         wall_time_ms: wall_time.as_millis(),
         passed,
         passed_strict,
+        resources: None,
     }
 }
 

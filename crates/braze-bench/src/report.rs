@@ -497,7 +497,47 @@ fn format_cost_cell(total: Option<f64>) -> String {
 /// Prints a per-task detail line followed by a per-backend summary table,
 /// grouped and ordered by first appearance of each backend name in
 /// `results` (i.e. the order `--backends` listed them in).
+/// Huella por harness (solo filas con `resources`, hoy las de `cli:`):
+/// medianas por corrida de la memoria pico del harness y de las
+/// herramientas, y de la CPU exacta del subproceso.
+pub fn print_resources(results: &[TaskResult]) {
+    let mut by_backend: std::collections::BTreeMap<&str, Vec<&crate::resources::ResourceUsage>> =
+        std::collections::BTreeMap::new();
+    for r in results {
+        if let Some(usage) = r.resources.as_ref() {
+            by_backend.entry(r.backend.as_str()).or_default().push(usage);
+        }
+    }
+    if by_backend.is_empty() {
+        return;
+    }
+    fn median(mut v: Vec<u64>) -> u64 {
+        v.sort_unstable();
+        v[v.len() / 2]
+    }
+    println!("\n== Huella por harness (medianas por corrida) ==");
+    println!(
+        "{:<28} {:>6} {:>14} {:>16} {:>12} {:>10}",
+        "harness", "runs", "PSS harness MB", "PSS herram. MB", "CPU proc. s", "procesos"
+    );
+    for (backend, usages) in by_backend {
+        let mb = |f: &dyn Fn(&crate::resources::ResourceUsage) -> u64| {
+            median(usages.iter().map(|u| f(u)).collect()) as f64 / 1024.0
+        };
+        println!(
+            "{:<28} {:>6} {:>14.1} {:>16.1} {:>12.2} {:>10}",
+            backend,
+            usages.len(),
+            mb(&|u| u.peak_harness_pss_kb),
+            mb(&|u| u.peak_tools_pss_kb),
+            median(usages.iter().map(|u| u.process_cpu_ms).collect()) as f64 / 1000.0,
+            median(usages.iter().map(|u| u64::from(u.max_processes)).collect()),
+        );
+    }
+}
+
 pub fn print_table(results: &[TaskResult]) {
+    print_resources(results);
     println!("\n== Resultados por tarea ==");
     for result in results {
         let status = if result.passed { "PASS" } else { "FAIL" };
@@ -1166,6 +1206,7 @@ mod tests {
             wall_time_ms,
             passed,
             passed_strict: passed,
+            resources: None,
         }
     }
 

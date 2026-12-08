@@ -73,6 +73,9 @@ pub struct ExternalRunOutcome {
     /// plus the sandbox's filesystem state are meaningful to check
     /// against the task's assertions.
     pub run_error: Option<String>,
+    /// Huella del harness durante la corrida (`resources.rs`), si el
+    /// adaptador la midió.
+    pub resources: Option<crate::resources::ResourceUsage>,
 }
 
 /// Turns an [`ExternalRunOutcome`] into the same [`TaskResult`] shape
@@ -148,6 +151,7 @@ pub fn external_outcome_to_task_result(
             wall_time_ms: outcome.wall_time.as_millis(),
             passed: false,
             passed_strict: false,
+            resources: None,
         };
     }
 
@@ -226,6 +230,7 @@ pub fn external_outcome_to_task_result(
         // La ruta nunca se evalúa en un harness externo black-box
         // (`expected_tool_called: None` arriba) — estricto == funcional.
         passed_strict: assertions_passed,
+        resources: None,
     }
 }
 
@@ -262,13 +267,32 @@ pub async fn run_external_task(
         )
     };
 
-    Ok(external_outcome_to_task_result(
+    let resources = outcome.resources.clone();
+    let ran = outcome.run_error.is_none();
+    let mut result = external_outcome_to_task_result(
         &harness.name(),
         task,
         repetition,
         outcome,
         expected_files_found,
-    ))
+    );
+    result.resources = resources;
+    // El mismo oráculo semántico que las corridas de braze (v8 K-9): sin
+    // esto, un harness externo pasaría una tarea de la suite
+    // discriminante con el archivo esperado aunque no compile, y la
+    // comparación entre harnesses no sería pareja.
+    if task.expect_cargo_check && ran {
+        let passed = crate::runner::run_cargo_check_in_sandbox(sandbox.path()).await;
+        result.expected_cargo_check_passed = Some(passed);
+        if !passed {
+            if result.passed {
+                result.failure_cause = Some(FailureCause::AssertionCargoCheck);
+            }
+            result.passed = false;
+            result.passed_strict = false;
+        }
+    }
+    Ok(result)
 }
 
 #[cfg(test)]
@@ -306,6 +330,7 @@ mod tests {
             final_text: String::new(),
             wall_time: Duration::from_millis(50),
             run_error: Some("process exited with signal 9".to_string()),
+            resources: None,
         };
         let result =
             external_outcome_to_task_result("external:fake", &task(None, false), 0, outcome, None);
@@ -320,6 +345,7 @@ mod tests {
             final_text: "La respuesta es 4".to_string(),
             wall_time: Duration::from_millis(500),
             run_error: None,
+            resources: None,
         };
         let result = external_outcome_to_task_result(
             "external:fake",
@@ -339,6 +365,7 @@ mod tests {
             final_text: "no lo sé".to_string(),
             wall_time: Duration::from_millis(500),
             run_error: None,
+            resources: None,
         };
         let result = external_outcome_to_task_result(
             "external:fake",
@@ -363,6 +390,7 @@ mod tests {
             final_text: "4".to_string(),
             wall_time: Duration::from_millis(200),
             run_error: None,
+            resources: None,
         };
         let result = external_outcome_to_task_result("external:fake", &t, 0, outcome, None);
         assert!(result.passed);
@@ -379,6 +407,7 @@ mod tests {
             final_text: "4".to_string(),
             wall_time: Duration::from_millis(200),
             run_error: None,
+            resources: None,
         };
 
         let result = external_outcome_to_task_result("external:fake", &t, 0, outcome, None);
@@ -396,6 +425,7 @@ mod tests {
             final_text: "listo".to_string(),
             wall_time: Duration::from_millis(500),
             run_error: None,
+            resources: None,
         };
         let result = external_outcome_to_task_result(
             "external:fake",

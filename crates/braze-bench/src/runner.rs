@@ -1048,7 +1048,7 @@ const CARGO_CHECK_TIMEOUT: Duration = Duration::from_secs(120);
 /// grade). A missing `cargo` binary, an execution error, or a timeout
 /// all grade `false` with a stderr note — a declared `expect_cargo_check`
 /// must never silently pass because the checker itself couldn't run.
-async fn run_cargo_check_in_sandbox(dir: &std::path::Path) -> bool {
+pub(crate) async fn run_cargo_check_in_sandbox(dir: &std::path::Path) -> bool {
     let check = tokio::time::timeout(
         CARGO_CHECK_TIMEOUT,
         tokio::process::Command::new("cargo")

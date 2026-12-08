@@ -37,7 +37,14 @@ clientes viejos".
 | C, 2017 | nodo LIDIC `gf1080ti` | Ryzen 7 1700X, 8C/16T | 23 GB | compartido: pedir ventana |
 | D, 2023 | Nitro | i5-13420H | 14 GB | disponible; **no** puede ser a la vez servidor del modelo |
 | E, actual | máquina de trabajo | 16 núcleos | 38 GB | referencia |
+| Gama baja, ~2020 | **Sentinel**: Lenovo 100e 2nd Gen (notebook educativo) | Celeron N4020, 2 núcleos, **sin AVX ni AVX2** | 3,6 GB (1,5 GB libres: corre un bot y dos sesiones de Claude Code de ~720 MB en total) | disponible; no interrumpir sus servicios |
+| Gama baja, 2012 | **samsung**: Samsung 300E | Celeron B815, 2 núcleos | 7,5 GB, disco mecánico de 320 GB | no respondió el 2026-12-07 (apagada) |
 | (opcional) ARM | Raspberry Pi 4/5 | Cortex-A72/A76 | 2-8 GB | idea a evaluar; requiere build aarch64 |
+
+El eje no es solo la época: Sentinel es más nuevo que el T430 pero de
+gama más baja (sin AVX, 4 GB, eMMC). El estudio describe **época y gama**;
+los equipos educativos de bajo costo son justamente el caso de uso de
+reutilización en docencia.
 
 Regla: cada máquina se describe por completo en la metadata (modelo de CPU,
 flags, RAM, tipo de disco, SO, kernel, versión de rustc), porque "la
@@ -175,6 +182,18 @@ máquina. Con el modelo remoto, unos ~25.000 tokens de entrada por corrida
 4. **Raspberry Pi**: fuera de esta ronda salvo que aparezca una.
 5. **Destino**: informe interno, o artículo.
 
+### Decisiones tomadas (2026-12-07)
+
+- **Sentinel entra** como nivel de gama baja (~2020, 4 GB, sin AVX). Durante
+  las corridas se cierran las dos sesiones de Claude Code que tiene abiertas
+  (~720 MB) para partir de una línea base limpia; el bot y los servicios del
+  equipo siguen corriendo y su memoria se registra.
+- **samsung** (Celeron B815, 2012, disco mecánico): pendiente hasta que se
+  pueda encender; el estudio no la espera.
+- Por confirmar: ventana en el nodo LIDIC, modelo (recomendado: OpenCode Go
+  como brazo principal y nodo LAN en un subconjunto) y destino (recomendado:
+  artículo en JSS, comparando harnesses).
+
 ## 10. Prueba de factibilidad en el T430 (2026-12-07)
 
 Medido con un muestreador que suma PSS y RSS de todo el árbol de procesos
@@ -232,3 +251,45 @@ medir. Cambios al diseño que salen de esta prueba:
   (OpenCode Go); Codex CLI por proveedor compatible con OpenAI; Claude Code
   y Antigravity quedan con su modelo propio, lo que limita la comparación
   de éxito a una descriptiva.
+
+## 11. Instrumentación y primera corrida en vivo (2026-12-07)
+
+Implementado en `braze-bench`:
+
+- `resources.rs`: muestreador del árbol de procesos cada 100 ms (PSS y RSS
+  por `smaps_rollup`, CPU por `/proc/<pid>/stat`), que separa **harness**
+  (la raíz, los ejecutables declarados del harness y los procesos
+  auxiliares fuera del árbol, como `opencode serve`) de **herramientas**
+  (todo lo demás, incluidos los hijos de los auxiliares). CPU exacta del
+  subproceso con `getrusage(RUSAGE_CHILDREN)`.
+- `cli_harness.rs`: `--external cli:<spec.toml>` corre un agente de línea
+  de comandos como subproceso en el sandbox de la tarea, con su grupo de
+  procesos propio (el timeout corta el grupo entero) y las variables
+  secretas leídas de archivo sin imprimirlas.
+- El camino externo ahora califica con el mismo `cargo check` que las
+  corridas de braze: antes, un harness externo pasaba con el texto esperado
+  aunque el código no compilara.
+- Tabla "Huella por harness" en el reporte; campo `resources` en el JSON.
+
+Primera corrida real en el T430 (una tarea, `borrar_2_funciones`, una
+repetición, los tres con `deepseek-v4.1-flash` por OpenCode Go):
+
+| Harness | Pasó | Pared | PSS harness | PSS herramientas | CPU harness (muestreada) | CPU total |
+|---|---|---|---|---|---|---|
+| braze | sí | 18,5 s | 8,6 MB | 140 MB | 0,15 s | 1,0 s |
+| Codex CLI | sí | 16,6 s | 160 MB | 148 MB | 0,94 s | 4,1 s |
+| OpenCode | sí | 48,5 s | 591 MB (cliente + servidor) | 123 MB | 14,1 s | 14,5 s |
+
+Decisiones de método que salen de esta corrida (a fijar en el
+pre-registro):
+
+1. **Arranque en frío y régimen estable**: OpenCode arrancó su servidor
+   desde cero en esta corrida (se había detenido), lo que explica parte de
+   sus 14 s de CPU. Medir la primera corrida de cada bloque en frío y las
+   siguientes en caliente, y reportar ambas.
+2. **Configuración limpia para todos**: braze corrió con los hooks de sesión
+   del perfil del autor, cuyos `bash` cuentan como herramientas. El estudio
+   usa una configuración sin hooks, skills ni memoria para cada harness,
+   declarada en el pre-registro.
+3. Los hijos de los procesos auxiliares cuentan como herramientas
+   (corregido tras esta corrida; antes no se recorrían).

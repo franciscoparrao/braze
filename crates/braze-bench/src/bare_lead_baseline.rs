@@ -183,16 +183,19 @@ impl ExternalHarness for BareLeadExecutor {
                 final_text,
                 wall_time,
                 run_error: None,
+                resources: None,
             },
             Ok(Err(err)) => ExternalRunOutcome {
                 final_text: String::new(),
                 wall_time,
                 run_error: Some(err),
+                resources: None,
             },
             Err(_elapsed) => ExternalRunOutcome {
                 final_text: String::new(),
                 wall_time,
                 run_error: Some("timed out".to_string()),
+                resources: None,
             },
         }
     }
