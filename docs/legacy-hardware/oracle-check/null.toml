@@ -1,0 +1,2 @@
+name = "nulo"
+command = ["docs/legacy-hardware/oracle-check/null.sh", "{prompt}"]

@@ -80,11 +80,16 @@ modelo, suite, semilla, temperatura, timeout.
 1. **Suite ligada al modelo**: la discriminante v2 (34 tareas de edición
    con oráculo `cargo check`). Las herramientas son livianas; el tiempo es
    sobre todo espera del modelo. Responde RQ1 y RQ2.
-2. **Suite ligada a herramientas** (nueva, ~8-10 tareas): pedidos donde el
-   costo está en el cliente, como compilar en release, correr una batería
-   de tests, o procesar un CSV o Parquet de ~100 MB. Responde RQ3. Se arma
-   y se congela (commit) antes del pre-registro, sin correrla en las
-   máquinas del estudio.
+2. **Suite ligada a herramientas**: `crates/braze-bench/suites/legacy-tools.toml`
+   (2026-12-07), 8 tareas donde el costo está en el cliente: 4 de datos
+   (Python estándar sobre 20-32 MB generados con un LCG propio), 2 de
+   compilación en release (criba de primos hasta 10⁸; workspace de dos
+   crates con Collatz bajo 5·10⁶) y 2 de "arregla el bug hasta que pasen
+   los tests" (Rust y Python). Respuestas exactas calculadas con awk/sort
+   independientes del generador. Oráculos validados: un solucionador de
+   referencia pasa 8/8 y un harness nulo falla 8/8. Responde RQ3. Congelada
+   con su commit, antes del pre-registro y sin correrla en las máquinas del
+   estudio con agentes reales.
 
 ## 5. Mediciones (requiere instrumentación nueva)
 

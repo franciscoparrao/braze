@@ -1,0 +1,2 @@
+name = "solucionador"
+command = ["docs/legacy-hardware/oracle-check/solver.sh", "{prompt}"]

@@ -186,10 +186,12 @@ fn expand_home(path: &str) -> PathBuf {
     }
 }
 
-/// Una ruta con `/` se usa tal cual; un nombre se busca en el PATH.
+/// Una ruta con `/` se resuelve a absoluta (relativa al directorio desde
+/// el que corre el bench: el subproceso corre en el sandbox, donde una ruta
+/// relativa ya no apuntaría al mismo archivo); un nombre se busca en el PATH.
 fn resolve_program(program: &Path) -> Option<PathBuf> {
     if program.components().count() > 1 {
-        return program.is_file().then(|| program.to_path_buf());
+        return program.is_file().then(|| std::fs::canonicalize(program).unwrap_or_else(|_| program.to_path_buf()));
     }
     std::env::var_os("PATH").and_then(|paths| {
         std::env::split_paths(&paths).map(|dir| dir.join(program)).find(|candidate| candidate.is_file())

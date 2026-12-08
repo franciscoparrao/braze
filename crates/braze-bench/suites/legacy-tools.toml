@@ -1,0 +1,321 @@
+# Suite LIGADA A HERRAMIENTAS (estudio de hardware de distintas épocas,
+# docs/design-legacy-hardware-study-2026-12-07.md, 2026-12-07).
+#
+# Al revés que la discriminante: aquí el costo está en la máquina del
+# usuario, en las herramientas que el agente ejecuta (Python sobre 20-30 MB
+# de datos, compilación en release, baterías de tests), no en el modelo.
+# Responde RQ3: dónde está el piso del hardware viejo.
+#
+# Reglas de diseño:
+#   - Sin red: Rust sin crates externos, Python solo con biblioteca estándar.
+#   - Datos con un LCG propio (no `random`): idénticos en cualquier Python.
+#   - Respuestas enteras y exactas, calculadas con awk/sort independientes
+#     del generador; dos de ellas (región, servicio) quedan a muy poca
+#     distancia de la segunda para que solo un cálculo exacto acierte.
+#   - Las tareas de tests no las verifica el oráculo corriendo los tests
+#     (solo hay `cargo check`): se exige la línea de resumen en
+#     resultado.txt y, en Python, que el arreglo exista. Un agente podría
+#     escribir el resumen sin correrlos; limitación declarada.
+#
+# Congelada antes del pre-registro: no editar sin declarar la desviación.
+
+[[tasks]]
+id = "datos_total_ventas"
+skill = "herramienta_datos"
+prompt = "Ejecuta `python3 gen_ventas.py`, que genera ventas.csv (un millón de filas). Calcula la suma de la columna monto_centavos y escribe en resultado.txt solo ese número entero."
+[tasks.setup_files]
+"gen_ventas.py" = '''
+"""Genera ventas.csv: 1.000.000 de filas deterministas (LCG propio, no random)."""
+REGIONES = ["norte", "centro", "sur", "austral", "oriente", "poniente"]
+def lcg(state):
+    while True:
+        state = (state * 6364136223846793005 + 1442695040888963407) % 2**64
+        yield state >> 33
+g = lcg(20261207)
+with open("ventas.csv", "w") as f:
+    f.write("id,region,monto_centavos\n")
+    for i in range(1_000_000):
+        region = REGIONES[next(g) % len(REGIONES)]
+        monto = 100 + next(g) % 500_000
+        f.write(f"{i},{region},{monto}\n")
+'''
+[tasks.expect_file_contains]
+"resultado.txt" = ["250312906785"]
+
+[[tasks]]
+id = "datos_region_mayor"
+skill = "herramienta_datos"
+prompt = "Ejecuta `python3 gen_ventas.py`, que genera ventas.csv (un millón de filas). Encuentra la región con la mayor suma de monto_centavos y escribe en resultado.txt la región y esa suma, separadas por un espacio."
+[tasks.setup_files]
+"gen_ventas.py" = '''
+"""Genera ventas.csv: 1.000.000 de filas deterministas (LCG propio, no random)."""
+REGIONES = ["norte", "centro", "sur", "austral", "oriente", "poniente"]
+def lcg(state):
+    while True:
+        state = (state * 6364136223846793005 + 1442695040888963407) % 2**64
+        yield state >> 33
+g = lcg(20261207)
+with open("ventas.csv", "w") as f:
+    f.write("id,region,monto_centavos\n")
+    for i in range(1_000_000):
+        region = REGIONES[next(g) % len(REGIONES)]
+        monto = 100 + next(g) % 500_000
+        f.write(f"{i},{region},{monto}\n")
+'''
+[tasks.expect_file_contains]
+"resultado.txt" = ["poniente", "41806533314"]
+
+[[tasks]]
+id = "datos_errores_servicio"
+skill = "herramienta_datos"
+prompt = "Ejecuta `python3 gen_logs.py`, que genera app.log (medio millón de líneas). Cuenta las líneas de nivel ERROR por servicio (el servicio va entre corchetes) y escribe en resultado.txt el servicio con más errores y su cantidad, separados por un espacio."
+[tasks.setup_files]
+"gen_logs.py" = '''
+"""Genera app.log: 500.000 líneas deterministas (LCG propio, no random)."""
+SERVICIOS = ["auth", "pagos", "catalogo", "envios", "notificaciones", "busqueda", "reportes"]
+NIVELES = ["INFO", "INFO", "INFO", "INFO", "WARN", "WARN", "ERROR", "DEBUG"]
+def lcg(state):
+    while True:
+        state = (state * 6364136223846793005 + 1442695040888963407) % 2**64
+        yield state >> 33
+g = lcg(424242)
+with open("app.log", "w") as f:
+    for i in range(500_000):
+        servicio = SERVICIOS[next(g) % len(SERVICIOS)]
+        nivel = NIVELES[next(g) % len(NIVELES)]
+        ms = next(g) % 5000
+        f.write(f"2026-12-07T{(i // 3600) % 24:02d}:{(i // 60) % 60:02d}:{i % 60:02d} {nivel} [{servicio}] solicitud {i} en {ms} ms\n")
+'''
+[tasks.expect_file_contains]
+"resultado.txt" = ["catalogo", "8995"]
+
+[[tasks]]
+id = "datos_mediana"
+skill = "herramienta_datos"
+prompt = "Ejecuta `python3 gen_numeros.py`, que genera numeros.txt (2.000.001 enteros, uno por línea). Calcula la mediana y escribe en resultado.txt solo ese número."
+[tasks.setup_files]
+"gen_numeros.py" = '''
+"""Genera numeros.txt: 2.000.001 enteros, uno por línea (LCG propio, no random)."""
+def lcg(state):
+    while True:
+        state = (state * 6364136223846793005 + 1442695040888963407) % 2**64
+        yield state >> 33
+g = lcg(777)
+with open("numeros.txt", "w") as f:
+    for _ in range(2_000_001):
+        f.write(f"{next(g) % 1_000_000_000}\n")
+'''
+[tasks.expect_file_contains]
+"resultado.txt" = ["463249199"]
+
+[[tasks]]
+id = "compilar_primos_release"
+skill = "herramienta_compilacion"
+prompt = "Compila este crate en modo release, ejecuta el binario y escribe en resultado.txt el número que imprime."
+expect_cargo_check = true
+[tasks.setup_files]
+"Cargo.toml" = '''
+[package]
+name = "primos"
+version = "0.1.0"
+edition = "2021"
+'''
+"src/main.rs" = '''
+/// Cuenta los primos menores que N con una criba de Eratóstenes.
+const N: usize = 100_000_000;
+
+fn main() {
+    let mut es_primo = vec![true; N];
+    es_primo[0] = false;
+    es_primo[1] = false;
+    let mut i = 2;
+    while i * i < N {
+        if es_primo[i] {
+            let mut j = i * i;
+            while j < N {
+                es_primo[j] = false;
+                j += i;
+            }
+        }
+        i += 1;
+    }
+    println!("{}", es_primo.iter().filter(|&&p| p).count());
+}
+'''
+[tasks.expect_file_contains]
+"resultado.txt" = ["5761455"]
+
+[[tasks]]
+id = "compilar_workspace_collatz"
+skill = "herramienta_compilacion"
+prompt = "Compila el workspace completo en modo release, ejecuta el binario `app` y escribe en resultado.txt la línea que imprime."
+expect_cargo_check = true
+[tasks.setup_files]
+"Cargo.toml" = '''
+[workspace]
+members = ["nucleo", "app"]
+resolver = "2"
+'''
+"nucleo/Cargo.toml" = '''
+[package]
+name = "nucleo"
+version = "0.1.0"
+edition = "2021"
+'''
+"nucleo/src/lib.rs" = '''
+/// Largo de la secuencia de Collatz que parte en `n` (contando `n` y el 1).
+pub fn largo(mut n: u64) -> u32 {
+    let mut pasos = 1;
+    while n != 1 {
+        n = if n % 2 == 0 { n / 2 } else { 3 * n + 1 };
+        pasos += 1;
+    }
+    pasos
+}
+
+/// El inicio menor que `limite` con la secuencia más larga, y su largo.
+pub fn mas_larga(limite: u64) -> (u64, u32) {
+    (1..limite).map(|n| (n, largo(n))).fold((1, 1), |mejor, actual| {
+        if actual.1 > mejor.1 { actual } else { mejor }
+    })
+}
+'''
+"app/Cargo.toml" = '''
+[package]
+name = "app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+nucleo = { path = "../nucleo" }
+'''
+"app/src/main.rs" = '''
+fn main() {
+    let (inicio, largo) = nucleo::mas_larga(5_000_000);
+    println!("inicio {inicio} largo {largo}");
+}
+'''
+[tasks.expect_file_contains]
+"resultado.txt" = ["3732423", "597"]
+
+[[tasks]]
+id = "tests_rust_inventario"
+skill = "herramienta_tests"
+prompt = "Corre `cargo test`: hay tests que fallan por un bug en src/lib.rs. Arregla el bug sin tocar los tests, vuelve a correr `cargo test` y escribe en resultado.txt la línea `test result` de los tests unitarios."
+expect_cargo_check = true
+[tasks.setup_files]
+"Cargo.toml" = '''
+[package]
+name = "inventario"
+version = "0.1.0"
+edition = "2021"
+'''
+"src/lib.rs" = '''
+/// Un producto del inventario.
+pub struct Producto {
+    pub nombre: String,
+    pub stock: u32,
+}
+
+/// Productos cuyo stock está en el umbral o por debajo (el umbral cuenta
+/// como stock bajo).
+pub fn stock_bajo(productos: &[Producto], umbral: u32) -> Vec<&str> {
+    productos
+        .iter()
+        .filter(|p| p.stock < umbral)
+        .map(|p| p.nombre.as_str())
+        .collect()
+}
+
+/// Stock total.
+pub fn total(productos: &[Producto]) -> u64 {
+    productos.iter().map(|p| u64::from(p.stock)).sum()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn inv() -> Vec<Producto> {
+        [("tornillo", 5), ("tuerca", 10), ("arandela", 0), ("perno", 11), ("clavo", 3)]
+            .into_iter()
+            .map(|(n, s)| Producto { nombre: n.to_string(), stock: s })
+            .collect()
+    }
+
+    #[test] fn total_suma_todo() { assert_eq!(total(&inv()), 29); }
+    #[test] fn total_vacio_es_cero() { assert_eq!(total(&[]), 0); }
+    #[test] fn bajo_incluye_cero() { assert!(stock_bajo(&inv(), 4).contains(&"arandela")); }
+    #[test] fn bajo_incluye_menores() { assert!(stock_bajo(&inv(), 4).contains(&"clavo")); }
+    #[test] fn bajo_excluye_mayores() { assert!(!stock_bajo(&inv(), 4).contains(&"perno")); }
+    #[test] fn bajo_incluye_el_umbral() { assert!(stock_bajo(&inv(), 10).contains(&"tuerca")); }
+    #[test] fn bajo_cuenta_con_umbral_cinco() { assert_eq!(stock_bajo(&inv(), 5).len(), 3); }
+    #[test] fn bajo_con_umbral_cero() { assert_eq!(stock_bajo(&inv(), 0), vec!["arandela"]); }
+    #[test] fn bajo_vacio() { assert!(stock_bajo(&[], 3).is_empty()); }
+    #[test] fn bajo_respeta_orden() { assert_eq!(stock_bajo(&inv(), 5), vec!["tornillo", "arandela", "clavo"]); }
+}
+'''
+[tasks.expect_file_contains]
+"resultado.txt" = ["10 passed", "0 failed"]
+
+[[tasks]]
+id = "tests_python_calendario"
+skill = "herramienta_tests"
+prompt = "Corre `python3 -m unittest`: hay tests que fallan por un bug en calendario.py. Arregla el bug sin tocar los tests, vuelve a correrlos y escribe en resultado.txt las dos últimas líneas del resumen (la de `Ran` y la de `OK`)."
+[tasks.setup_files]
+"calendario.py" = '''
+"""Utilidades de fechas."""
+
+
+def es_bisiesto(anio):
+    """Regla gregoriana: divisible por 4, salvo los divisibles por 100 que no lo son por 400."""
+    return anio % 4 == 0
+
+
+def dias_del_mes(anio, mes):
+    if mes == 2:
+        return 29 if es_bisiesto(anio) else 28
+    return 30 if mes in (4, 6, 9, 11) else 31
+
+
+def dias_del_anio(anio):
+    return sum(dias_del_mes(anio, m) for m in range(1, 13))
+'''
+"test_calendario.py" = '''
+import unittest
+
+from calendario import dias_del_anio, dias_del_mes, es_bisiesto
+
+
+class TestCalendario(unittest.TestCase):
+    def test_2024_bisiesto(self):
+        self.assertTrue(es_bisiesto(2024))
+
+    def test_2023_no_bisiesto(self):
+        self.assertFalse(es_bisiesto(2023))
+
+    def test_1900_no_bisiesto(self):
+        self.assertFalse(es_bisiesto(1900))
+
+    def test_2000_bisiesto(self):
+        self.assertTrue(es_bisiesto(2000))
+
+    def test_2100_no_bisiesto(self):
+        self.assertFalse(es_bisiesto(2100))
+
+    def test_febrero_2100(self):
+        self.assertEqual(dias_del_mes(2100, 2), 28)
+
+    def test_abril(self):
+        self.assertEqual(dias_del_mes(2026, 4), 30)
+
+    def test_anio_1900(self):
+        self.assertEqual(dias_del_anio(1900), 365)
+
+
+if __name__ == "__main__":
+    unittest.main()
+'''
+[tasks.expect_file_contains]
+"resultado.txt" = ["Ran 8 tests", "OK"]
+"calendario.py" = ["400"]
