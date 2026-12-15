@@ -70,6 +70,25 @@ flags, RAM, disco, SO, kernel, rustc, Python).
   recorren los bloques en el mismo orden y la deriva del proveedor cae de
   forma parecida sobre todas.
 - `--task-timeout-secs 900`.
+- **Ventana nocturna** (decidido el 2026-12-10): las corridas
+  confirmatorias se ejecutan solo entre las **23:00 y las 07:00** (hora de
+  Chile), en las tres máquinas a la vez. Motivo: Sentinel es el único nodo
+  con impresión (CUPS) y un trabajo de impresión compite por sus 2 núcleos
+  y ~1,5 GB libres; de noche no se imprime, y la máquina de referencia
+  queda sin sesiones ni builds del autor. Reglas:
+  - Cada máquina corre con `--stop-at 07:00`: no inicia un bloque
+    (repetición, tarea) después de las 07:00 y termina el bloque en curso,
+    así que el corte cae siempre en frontera de bloque y puede pasarse de
+    la hora por lo que dure ese bloque. El proceso sale con código 5 sin
+    escribir el JSON final.
+  - Las tres máquinas se relanzan juntas a las 23:00 siguientes con el
+    mismo comando más `--resume` (checkpoint `<output>.partial.jsonl`), de
+    modo que siguen recorriendo los bloques en el mismo orden.
+  - Cada máquina corta en su propia frontera de bloque: una máquina más
+    lenta queda atrás en bloques. Las demás no la esperan; el desfase en
+    bloques al cierre de cada noche se reporta.
+  - Las pausas se leen del `run_log`, que conserva la hora de inicio y fin
+    de cada corrida a través de las reanudaciones.
 
 Volumen confirmatorio: 4 harnesses × 3 máquinas × (34 + 8) tareas × 3
 repeticiones = **1.512 corridas**, ~48 M tokens de entrada estimados
@@ -160,7 +179,12 @@ Nitro no es cliente.
   vez al final del bloque; si superan el **10 %** de una celda (harness ×
   máquina × suite), la celda se declara inválida y se reporta aparte.
 - **Desviaciones a declarar**: cualquier hueco de más de 10 minutos entre
-  corridas de una máquina, una diferencia de más de 20 % en la latencia
+  corridas de una máquina dentro de la ventana nocturna (las pausas
+  diurnas de 07:00 a 23:00 son parte del diseño, § 4, y no cuentan),
+  cualquier corrida confirmatoria iniciada fuera de la ventana, cualquier
+  trabajo de impresión en Sentinel que se solape con una corrida (se
+  detecta con el log de CUPS; la corrida se marca y se repite una vez al
+  final del bloque), una diferencia de más de 20 % en la latencia
   mediana del modelo entre máquinas en el mismo bloque, y cualquier
   reinicio o actualización de una máquina durante el estudio.
 - **Ruido**: el piso se estima por máquina con la discordancia entre
@@ -189,7 +213,15 @@ Nitro no es cliente.
    versiones.
 5. Decidir LIDIC (ventana pedida o no) y samsung.
 6. Prueba de humo de una tarea por suite en cada máquina confirmatoria,
-   fuera de la muestra.
+   fuera de la muestra. Medir ahí el tiempo por corrida en Sentinel para
+   estimar cuántas noches toma el estudio.
+7. Mecanismo de la ventana nocturna (§ 4). ~~Corte por hora~~:
+   `--stop-at HH:MM` en `braze-bench` (`stop_at.rs`), hecho y probado en
+   vivo con harnesses ficticios el 2026-12-11. Falta el lanzamiento
+   coordinado de las tres máquinas a las 23:00 (relanzar con `--resume`
+   mientras el código de salida sea 5) y verificarlo en el humo.
+8. Asegurar que las tres máquinas confirmatorias no se suspendan ni se
+   actualicen solas durante la ventana (suspensión, `unattended-upgrades`).
 
 ## 11. Amenazas a la validez
 

@@ -22,6 +22,7 @@ mod runner;
 mod sandbox;
 mod sequential;
 mod sft;
+mod stop_at;
 mod synthetic;
 mod task;
 
@@ -206,6 +207,17 @@ struct Cli {
     /// primer brazo que ya terminó.
     #[arg(long)]
     interleave: Option<u64>,
+    /// Hora local (HH:MM) pasada la cual no se inicia ningún bloque
+    /// (repetición, tarea) nuevo: el bloque en curso termina, las filas
+    /// quedan en el checkpoint y el proceso sale con código 5 sin escribir
+    /// el JSON final. Se retoma relanzando el mismo comando con `--resume`.
+    /// La hora se resuelve una vez, al lanzar, a su próxima ocurrencia: un
+    /// sweep lanzado a las 23:00 con `--stop-at 07:00` corta a las 07:00
+    /// del día siguiente. Para sweeps que solo pueden correr en una
+    /// ventana (estudio de hardware de distintas épocas: de noche). Ver
+    /// `stop_at.rs`. Requiere --output.
+    #[arg(long, requires = "output", value_parser = stop_at::parse)]
+    stop_at: Option<stop_at::StopAt>,
     /// Corre un baseline de harness externo (bypassa `braze_engine::Engine`
     /// por completo, EMSE review Issue 1 —
     /// `docs/external-harness-baseline-design.md`) además de los
@@ -266,7 +278,8 @@ async fn main() -> ExitCode {
     }
 
     let code = match run().await {
-        Ok(()) => 0,
+        Ok(Outcome::Complete) => 0,
+        Ok(Outcome::Paused) => stop_at::PAUSED_EXIT_CODE,
         Err(err) => {
             eprintln!("braze-bench: error: {err}");
             1
@@ -334,7 +347,16 @@ async fn run_external_unit(
     run_log.push(entry);
 }
 
-async fn run() -> Result<(), BenchError> {
+/// Cómo terminó el sweep.
+enum Outcome {
+    /// Corrió el plan entero y escribió sus resultados.
+    Complete,
+    /// `--stop-at` cortó antes de terminar el plan: las filas están en el
+    /// checkpoint y falta relanzar con `--resume`.
+    Paused,
+}
+
+async fn run() -> Result<Outcome, BenchError> {
     let cli = Cli::parse();
     if cli.interleave.is_some() && cli.sequential_stop.is_some() {
         return Err(BenchError::Startup(
@@ -599,7 +621,34 @@ async fn run() -> Result<(), BenchError> {
         .collect();
     let mut run_log: Vec<metadata::RunLogEntry> = Vec::new();
 
+    // `--stop-at`: la hora se resuelve una vez, al lanzar (`stop_at.rs`).
+    let stop_deadline = match cli.stop_at {
+        Some(stop) => {
+            let now = stop_at::now_unix();
+            let deadline = stop.next_deadline(now).ok_or_else(|| {
+                BenchError::Startup(format!(
+                    "--stop-at {stop}: no se pudo resolver la hora local"
+                ))
+            })?;
+            let minutes = (deadline - now) / 60;
+            println!(
+                "Corte por hora: no se inician bloques nuevos después de las {stop} \
+                 (en {} h {:02} min).",
+                minutes / 60,
+                minutes % 60
+            );
+            Some(deadline)
+        }
+        None => None,
+    };
+    let mut paused = false;
+    let mut gate = stop_at::BlockGate::new(stop_deadline);
+
     for (unit_index, &(arm_index, task_index, repetition)) in plan.iter().enumerate() {
+        if gate.stop_before(task_index, repetition, stop_at::now_unix()) {
+            paused = true;
+            break;
+        }
         let (raw_spec, spec) = &specs[arm_index];
         let task = &tasks[task_index];
         let display_name = arms[arm_index].display_name.clone();
@@ -896,12 +945,14 @@ async fn run() -> Result<(), BenchError> {
         externals.push((Box::new(harness), spec.ollama_models(&config)));
     }
 
-    for (_, models) in &externals {
-        for model in models {
-            if let Err(err) =
-                braze_model::warm_up_ollama_model(&config.ollama_base_url, model).await
-            {
-                eprintln!("braze-bench: warm-up de '{model}' falló (se continúa igual): {err}");
+    if !paused {
+        for (_, models) in &externals {
+            for model in models {
+                if let Err(err) =
+                    braze_model::warm_up_ollama_model(&config.ollama_base_url, model).await
+                {
+                    eprintln!("braze-bench: warm-up de '{model}' falló (se continúa igual): {err}");
+                }
             }
         }
     }
@@ -909,7 +960,13 @@ async fn run() -> Result<(), BenchError> {
         Some(seed) => interleave::schedule(externals.len(), tasks.len(), cli.repetitions, seed),
         None => interleave::arm_major(externals.len(), tasks.len(), cli.repetitions),
     };
+    let planned_units = plan.len() + external_plan.len();
+    let mut external_gate = stop_at::BlockGate::new(stop_deadline);
     for (harness_index, task_index, repetition) in external_plan {
+        if paused || external_gate.stop_before(task_index, repetition, stop_at::now_unix()) {
+            paused = true;
+            break;
+        }
         run_external_unit(
             externals[harness_index].0.as_ref(),
             &tasks[task_index],
@@ -931,6 +988,22 @@ async fn run() -> Result<(), BenchError> {
     }
 
     report::print_table(&results);
+
+    // Sweep pausado por `--stop-at`: la tabla de arriba es parcial y el
+    // JSON final no se escribe, para que un archivo a medias no se lea como
+    // un sweep terminado. Las filas están en el checkpoint.
+    if paused {
+        let stop = cli.stop_at.map(|s| s.to_string()).unwrap_or_default();
+        println!(
+            "\nbraze-bench: PAUSADO por --stop-at {stop}: {} de {planned_units} unidades \
+             planificadas tienen fila (la tabla de arriba es parcial). No se escribió el JSON \
+             final; las filas están en el checkpoint. Relanzar el mismo comando con --resume \
+             (código de salida {}).",
+            results.len(),
+            stop_at::PAUSED_EXIT_CODE
+        );
+        return Ok(Outcome::Paused);
+    }
 
     // round-economics: en un sweep con presupuesto experimental, una fila
     // [Timeout] significa que el backstop de infraestructura mordió antes
@@ -1121,7 +1194,7 @@ async fn run() -> Result<(), BenchError> {
         }
     }
 
-    Ok(())
+    Ok(Outcome::Complete)
 }
 
 /// Estado de un brazo a lo largo del plan de unidades.
