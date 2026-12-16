@@ -47,12 +47,12 @@ la instalación de uso diario del autor; el T430 y Sentinel, el binario
 razón más para que este harness sea solo descriptivo.
 
 **Diferencias por máquina en las especificaciones** (variantes en
-`docs/legacy-hardware/harnesses/referencia/`; el T430 usa las
-especificaciones base sin cambios):
+`docs/legacy-hardware/harnesses/referencia/`; cambian rutas y
+aislamiento, nunca modelo, permisos ni argumentos):
 
 | Harness | Máquina | Diferencia | Motivo |
 |---|---|---|---|
-| Claude Code | referencia y Sentinel | binario en `~/opt/legacy-hw/claude-2.1.328` en vez de `~/.local/bin/claude` | en la referencia esa ruta es el Claude Code de uso diario (otra versión); en Sentinel el binario copiado a esa ruta desapareció a los 14 minutos (causa no confirmada) |
+| Claude Code | las tres | binario en `~/opt/legacy-hw/claude-2.1.328` en vez de `~/.local/bin/claude` | copia propia del estudio, fuera del alcance de la autoactualización: en la referencia y en el T430 esa ruta es el Claude Code de uso diario; en Sentinel el binario copiado a esa ruta desapareció a los 14 minutos (causa no confirmada) |
 | OpenCode | referencia | binario en `~/opt/legacy-hw/opencode-2.4.1`, directorios XDG propios y key por `OPENCODE_API_KEY` | no compartir la base de datos con el OpenCode 1.18 de uso diario; en el T430 y Sentinel la credencial está guardada en `opencode.db` (misma cuenta) |
 | Antigravity | referencia | instalación de uso diario | ver arriba |
 
@@ -263,11 +263,16 @@ Nitro no es cliente.
    `borrar_6_funciones` y `compilar_primos_release`). En Sentinel cada
    corrida tomó de 16 a 32 s; con 504 corridas, el estudio cabe en una o
    dos noches si ese rango se sostiene en las tareas más largas.
-7. Mecanismo de la ventana nocturna (§ 4). ~~Corte por hora~~:
-   `--stop-at HH:MM` en `braze-bench` (`stop_at.rs`), hecho y probado en
-   vivo con harnesses ficticios el 2026-12-11. Falta el lanzamiento
-   coordinado de las tres máquinas a las 23:00 (relanzar con `--resume`
-   mientras el código de salida sea 5) y verificarlo en el humo.
+7. ~~Mecanismo de la ventana nocturna (§ 4)~~: `--stop-at HH:MM` en
+   `braze-bench` (`stop_at.rs`) y `docs/legacy-hardware/lanzar-noche.sh`
+   (entorno limpio, espera hasta las 23:00, detiene el servicio de
+   OpenCode, anota el estado de la máquina, retoma con `--resume`);
+   `desplegar.sh` instala el mismo `braze-bench` estático y el mismo
+   `braze` en las tres. Ensayo coordinado del 2026-12-16 con las suites de
+   humo: las tres máquinas partieron en el mismo segundo, recorrieron los
+   harnesses en el mismo orden, respetaron la hora de corte y retomaron
+   la suite pendiente al relanzar. Falta programar el lanzamiento de cada
+   noche (cron) una vez registrado.
 8. Asegurar que las tres máquinas confirmatorias no se suspendan ni se
    actualicen solas durante la ventana (suspensión, `unattended-upgrades`).
 

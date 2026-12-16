@@ -33,14 +33,14 @@ Notas verificadas el 2026-12-07 en el T430:
 
 ## Variantes por máquina (`referencia/`, 2026-12-16)
 
-El T430 usa las especificaciones de esta carpeta sin cambios. Las de
+El T430 usa las especificaciones de esta carpeta salvo la de Claude Code. Las de
 `referencia/` cambian solo rutas y aislamiento, nunca modelo, permisos ni
 argumentos del harness:
 
 - `referencia/claude-code.toml`: binario 2.1.328 en
-  `~/opt/legacy-hw/claude-2.1.328`. Se usa en la máquina de referencia
-  (donde `~/.local/bin/claude` es el Claude Code de uso diario) y en
-  Sentinel (donde el binario copiado a `~/.local/bin/claude` desapareció).
+  `~/opt/legacy-hw/claude-2.1.328`. Se usa en las tres máquinas: en la de referencia y el T430
+  `~/.local/bin/claude` es el Claude Code de uso diario (que se actualiza solo), y en
+  Sentinel el binario copiado a esa ruta desapareció.
 - `referencia/opencode.toml`: binario 2.4.1 en `~/opt/legacy-hw/`,
   directorios XDG propios y key por `OPENCODE_API_KEY`. Solo en la máquina
   de referencia, para no compartir `opencode.db` con el OpenCode 1.18 de
