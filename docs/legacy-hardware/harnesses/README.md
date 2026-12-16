@@ -30,3 +30,33 @@ Notas verificadas el 2026-12-07 en el T430:
   limitación declarada.
 - Ningún spec usa `--dangerously-skip-permissions`; los permisos son los
   acotados de cada harness, declarados en la tabla.
+
+## Variantes por máquina (`referencia/`, 2026-12-16)
+
+El T430 usa las especificaciones de esta carpeta sin cambios. Las de
+`referencia/` cambian solo rutas y aislamiento, nunca modelo, permisos ni
+argumentos del harness:
+
+- `referencia/claude-code.toml`: binario 2.1.328 en
+  `~/opt/legacy-hw/claude-2.1.328`. Se usa en la máquina de referencia
+  (donde `~/.local/bin/claude` es el Claude Code de uso diario) y en
+  Sentinel (donde el binario copiado a `~/.local/bin/claude` desapareció).
+- `referencia/opencode.toml`: binario 2.4.1 en `~/opt/legacy-hw/`,
+  directorios XDG propios y key por `OPENCODE_API_KEY`. Solo en la máquina
+  de referencia, para no compartir `opencode.db` con el OpenCode 1.18 de
+  uso diario.
+
+Notas verificadas el 2026-12-15/16:
+
+- Codex en `workspace-write` necesita que `bwrap` pueda crear namespaces.
+  En Ubuntu 24.04 falta el perfil de AppArmor `bwrap-userns-restrict`
+  (26.04 lo trae); sin él todo comando falla con
+  `bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted`.
+- OpenCode 2.x guarda la credencial en `opencode.db` (no hay `auth.json`)
+  y acepta la key de OpenCode Go por `OPENCODE_API_KEY`.
+- `opencode auth login|list` levanta un servidor residente
+  (`opencode serve --service`); `opencode service stop` lo detiene y las
+  corridas `--standalone` no lo reinician.
+- Los binarios de Codex, OpenCode y Claude Code corren en un Celeron N4020
+  sin AVX.
+- Antigravity se actualiza solo (1.5.29 → 1.5.31 durante una corrida).

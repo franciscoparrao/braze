@@ -1,0 +1,18 @@
+name = "opencode"
+# Variante para la máquina de referencia (estación de trabajo del autor).
+# Difiere de ../opencode.toml solo en lo necesario para no tocar el OpenCode
+# 1.18 de uso diario: binario 2.4.1 copiado del T430 (mismo sha256) y
+# directorios XDG propios (la 2.x guarda sesiones y credenciales en
+# opencode.db; compartirla con la 1.x podría migrarla). Como ese entorno
+# aislado no tiene credencial guardada, la key de OpenCode Go llega por
+# OPENCODE_API_KEY (en el T430 está guardada en su opencode.db).
+command = ["~/opt/legacy-hw/opencode-2.4.1", "run", "--standalone", "--auto", "--model", "opencode-go/deepseek-v4.1-flash", "{prompt}"]
+[env]
+OPENCODE_DISABLE_CLAUDE_CODE = "1"
+OPENCODE_DISABLE_AUTOUPDATE = "1"
+XDG_DATA_HOME = "~/opt/legacy-hw/opencode-xdg/data"
+XDG_CONFIG_HOME = "~/opt/legacy-hw/opencode-xdg/config"
+XDG_STATE_HOME = "~/opt/legacy-hw/opencode-xdg/state"
+XDG_CACHE_HOME = "~/opt/legacy-hw/opencode-xdg/cache"
+[env_from_file]
+OPENCODE_API_KEY = "~/.config/braze/zen-key"

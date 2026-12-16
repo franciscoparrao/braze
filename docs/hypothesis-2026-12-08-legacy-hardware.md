@@ -31,11 +31,32 @@ skills, memoria ni instrucciones del operador) y permisos acotados, nunca
 | OpenCode | `deepseek-v4.1-flash` (OpenCode Go, `--standalone --auto`) | confirmatorio |
 | Antigravity | `gemini-4-carbon-low` (cuenta Google) | **descriptivo**: otro modelo |
 
-Versiones fijadas al lanzar (se registran en la metadata y no se
-actualizan durante el estudio): braze del commit del lanzamiento (binario
-estático), Codex CLI 0.174.0, OpenCode 2.4.1, Claude Code 2.1.328,
-Antigravity 1.5.18 o las que estén instaladas al lanzar, declaradas. Se
-desactiva la autoactualización donde el harness lo permita.
+Versiones fijadas (no se actualizan durante el estudio): braze del commit
+del lanzamiento, Codex CLI 0.174.0, OpenCode 2.4.1 y Claude Code 2.1.328.
+Los binarios de Codex, OpenCode y Claude Code son el mismo archivo en las
+tres máquinas confirmatorias, copiado desde el T430 y verificado por
+sha256 (`3ad531ae…`, `ec93043f…`, `a982d380…`). OpenCode corre con
+`OPENCODE_DISABLE_AUTOUPDATE=1`.
+
+**Antigravity no tiene versión fija** (declarado el 2026-12-16): se
+actualiza solo y no se encontró cómo impedirlo. El T430 pasó de 1.5.18 a
+1.5.25 entre el 7 y el 15 de diciembre, y la máquina de referencia pasó
+de 1.5.29 a 1.5.31 durante la prueba de humo. La máquina de referencia usa
+la instalación de uso diario del autor; el T430 y Sentinel, el binario
+1.5.25. Se registra la versión antes y después de cada noche. Es una
+razón más para que este harness sea solo descriptivo.
+
+**Diferencias por máquina en las especificaciones** (variantes en
+`docs/legacy-hardware/harnesses/referencia/`; el T430 usa las
+especificaciones base sin cambios):
+
+| Harness | Máquina | Diferencia | Motivo |
+|---|---|---|---|
+| Claude Code | referencia y Sentinel | binario en `~/opt/legacy-hw/claude-2.1.328` en vez de `~/.local/bin/claude` | en la referencia esa ruta es el Claude Code de uso diario (otra versión); en Sentinel el binario copiado a esa ruta desapareció a los 14 minutos (causa no confirmada) |
+| OpenCode | referencia | binario en `~/opt/legacy-hw/opencode-2.4.1`, directorios XDG propios y key por `OPENCODE_API_KEY` | no compartir la base de datos con el OpenCode 1.18 de uso diario; en el T430 y Sentinel la credencial está guardada en `opencode.db` (misma cuenta) |
+| Antigravity | referencia | instalación de uso diario | ver arriba |
+
+braze y Codex usan la misma especificación en las tres.
 
 Todas las corridas arrancan en frío: un proceso nuevo por (tarea,
 repetición). El modo servicio de OpenCode (servidor residente compartido)
@@ -52,10 +73,32 @@ queda fuera del estudio.
 | 2023 | Nitro | i5-13420H | 14 GB | exploratorio |
 | 2012, gama baja | samsung (Celeron B815) | — | 7,5 GB, disco mecánico | exploratorio, si se puede encender |
 
-En Sentinel se cierran durante las corridas las dos sesiones de Claude Code
-que tiene abiertas; sus servicios propios (bot) siguen y su memoria se
+En Sentinel se cierran durante las corridas las sesiones interactivas de
+Claude Code del autor; sus servicios propios (bot) siguen y su memoria se
 registra. Cada máquina queda descrita por completo en la metadata (CPU y
 flags, RAM, disco, SO, kernel, rustc, Python).
+
+Preparación de las máquinas (hecha el 2026-12-15/16, antes de registrar):
+
+- **Sandbox de Codex**: la máquina de referencia y Sentinel corren Ubuntu
+  24.04, que no trae el perfil de AppArmor `bwrap-userns-restrict`; sin
+  él, `bwrap` no puede crear namespaces y Codex en `workspace-write` no
+  ejecuta ningún comando (falló 2/2 en el primer humo). Se instaló el
+  perfil oficial del paquete `apparmor-profiles` de 24.04 (solo ese
+  archivo). El T430 (Ubuntu 26.04) lo trae de fábrica.
+- **Rust**: 1.100.0 en las tres. La máquina de referencia lo usa por
+  `RUSTUP_TOOLCHAIN=1.100.0`, sin cambiar la versión por defecto del autor
+  (1.99.1). Python no se iguala (3.12 en Ubuntu 24.04, 3.14 en 26.04) y
+  queda en la metadata.
+- **Servicio de OpenCode**: `opencode auth login` y `opencode auth list`
+  dejan un servidor residente (`opencode serve --service`, ~315 MB). Se
+  detiene con `opencode service stop` antes de cada noche; las corridas
+  `--standalone` no lo vuelven a levantar (verificado).
+- **Entorno**: cada noche se lanza con `env -i` y un `PATH` explícito,
+  para que los harnesses no hereden variables del autor.
+- **Zona horaria**: el T430 está en UTC; se lanza con
+  `TZ=America/Santiago` para que `--stop-at 07:00` sea la misma hora en
+  las tres.
 
 ## 4. Tareas, repeticiones y orden
 
@@ -207,14 +250,19 @@ Nitro no es cliente.
 2. ~~Script de análisis~~: `docs/legacy-hardware/analysis.py` (H1-H3,
    validez y descriptivos desde los JSON; `--self-test` con datos
    sintéticos de resultado conocido). Hecho el 2026-12-09.
-3. Instalar y verificar las cinco especificaciones en Sentinel y en la
-   máquina de referencia (hoy solo están probadas en el T430).
-4. Desactivar la autoactualización de cada harness y registrar las
-   versiones.
+3. ~~Instalar y verificar las especificaciones en Sentinel y en la máquina
+   de referencia~~: hecho el 2026-12-16 para los cuatro harnesses
+   confirmatorios (humo 2/2 en cada máquina). Antigravity: probado en la
+   referencia (2/2); en Sentinel falta iniciar la cuenta de Google.
+4. ~~Versiones~~: fijadas y verificadas por sha256 (§ 2), salvo
+   Antigravity, que no se puede fijar. Rust 1.100.0 instalado en las
+   tres.
 5. Decidir LIDIC (ventana pedida o no) y samsung.
-6. Prueba de humo de una tarea por suite en cada máquina confirmatoria,
-   fuera de la muestra. Medir ahí el tiempo por corrida en Sentinel para
-   estimar cuántas noches toma el estudio.
+6. ~~Prueba de humo de una tarea por suite en cada máquina
+   confirmatoria~~, fuera de la muestra: hecha el 2026-12-15/16 (tareas
+   `borrar_6_funciones` y `compilar_primos_release`). En Sentinel cada
+   corrida tomó de 16 a 32 s; con 504 corridas, el estudio cabe en una o
+   dos noches si ese rango se sostiene en las tareas más largas.
 7. Mecanismo de la ventana nocturna (§ 4). ~~Corte por hora~~:
    `--stop-at HH:MM` en `braze-bench` (`stop_at.rs`), hecho y probado en
    vivo con harnesses ficticios el 2026-12-11. Falta el lanzamiento
