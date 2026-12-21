@@ -75,6 +75,8 @@ impl Engine {
         let TurnDispatchState {
             schema_retry_counts: retry_counts,
             seen_calls,
+            repeat_state,
+            observation_seq,
             known_tool_call_ids,
             reads_by_path,
             runs_by_command,
@@ -245,6 +247,7 @@ impl Engine {
             // regardless of the field order the model happened to emit
             // this time. Nudge instead of re-running the tool.
             let call_key = (call.name.clone(), call.arguments.to_string());
+            *observation_seq += 1;
             if let Some(previous) = seen_calls.get(&call_key) {
                 // La tool NO se re-ejecuta (esa es la intención anti-loop:
                 // sin efectos secundarios ni costo repetido), pero si
@@ -276,15 +279,50 @@ impl Engine {
                 {
                     *edit_failures_by_path.entry(path.to_string()).or_insert(0) += 1;
                 }
+                // Segunda repetición en adelante con el resultado completo
+                // todavía a la vista: re-servirlo no agrega información y
+                // sostiene el bucle (ver `RepeatState`). Se responde con una
+                // nota corta y accionable. La ventana se mide en
+                // observaciones, igual que el colapso ACI; si el resultado ya
+                // pudo haber salido del contexto, se vuelve a servir entero.
+                let window = self.full_observations_window().0.max(1);
+                let state = repeat_state.entry(call_key.clone()).or_default();
+                state.repeats += 1;
+                let still_in_context = observation_seq.saturating_sub(state.last_full_seq) < window;
+                // La nota en el resultado de la tool puede no bastar: en
+                // vivo, Qwen4 ignoró 12 seguidas y solo salió del bucle
+                // cuando llegó una nota del HARNESS (la de convergencia, en
+                // la ronda 14). Así que cuando una nota ya fue ignorada
+                // (tercera repetición) se emite además una `HarnessNote`,
+                // una sola vez por llamada.
+                let mut loop_note: Option<String> = None;
                 let (content, is_error) = match previous {
-                    Some(prev) => (
-                        format!(
-                            "(resultado en caché de la llamada idéntica anterior a '{}' \
-                             en este turno — la tool no se volvió a ejecutar)\n{prev}",
-                            call.name
-                        ),
-                        false,
-                    ),
+                    Some(prev)
+                        if self.repeated_call_nudge && state.repeats >= 2 && still_in_context =>
+                    {
+                        let nudge = repeated_call_nudge(&call.name, prev, state.repeats + 1);
+                        if state.repeats == 3 {
+                            loop_note = Some(format!(
+                                "You are stuck in a loop. {nudge} Your next tool call MUST be \
+                                 different from the previous one."
+                            ));
+                        }
+                        // No es un error de la tool ni de schema: es una
+                        // nota. Marcarla como error la contaría como fallo
+                        // de validación en las métricas del bench.
+                        (nudge, false)
+                    }
+                    Some(prev) => {
+                        state.last_full_seq = *observation_seq;
+                        (
+                            format!(
+                                "(resultado en caché de la llamada idéntica anterior a '{}' \
+                                 en este turno — la tool no se volvió a ejecutar)\n{prev}",
+                                call.name
+                            ),
+                            false,
+                        )
+                    }
                     // Todavía sin resultado: dos llamadas idénticas en la
                     // MISMA ronda. No hay nada que servir, así que se
                     // mantiene el nudge original.
@@ -303,8 +341,21 @@ impl Engine {
                 tracing::warn!(
                     tool = %call.name,
                     servido_de_cache = !is_error,
+                    nota_de_bucle = loop_note.is_some(),
                     "model repeated an identical tool call this turn; not re-dispatching"
                 );
+                if let Some(text) = loop_note {
+                    self.append_and_notify(
+                        session,
+                        &AgentEvent::HarnessNote {
+                            kind: "repeated_call_loop".to_string(),
+                            text: text.clone(),
+                        },
+                        observer,
+                    )
+                    .await?;
+                    self.turn_harness_notes.lock().unwrap().push(text);
+                }
                 self.append_and_notify(
                     session,
                     &AgentEvent::ToolCallCompleted {
@@ -321,6 +372,13 @@ impl Engine {
                 continue;
             }
             seen_calls.insert(call_key.clone(), None);
+            repeat_state.insert(
+                call_key.clone(),
+                super::turn::RepeatState {
+                    repeats: 0,
+                    last_full_seq: *observation_seq,
+                },
+            );
             id_to_key.insert(call.id.clone(), call_key);
 
             // C′.1 (crate::tool_search): the `search_tools` meta-tool is
@@ -496,6 +554,7 @@ impl Engine {
                     // F6: una mutación exitosa invalida la caché de
                     // repetición del turno.
                     seen_calls.clear();
+                    repeat_state.clear();
                     // L-10: una edición que aterrizó resetea el contador
                     // del padre para esa ruta (el modelo recuperó la
                     // edición dirigida, aunque haya sido vía el hijo).
@@ -853,6 +912,7 @@ impl Engine {
                 // invariant shouldn't depend on that expectation.
                 if !result.is_error && MUTATING_TOOL_NAMES.contains(&call.name.as_str()) {
                     seen_calls.clear();
+                    repeat_state.clear();
                 }
                 if FILE_MUTATING_TOOL_NAMES.contains(&call.name.as_str()) {
                     self.turn_attempted_edit
@@ -1020,6 +1080,7 @@ impl Engine {
                             .is_some_and(|name| MUTATING_TOOL_NAMES.contains(&name.as_str()))
                     {
                         seen_calls.clear();
+                        repeat_state.clear();
                     }
                     // Guardar el resultado para poder servirlo si el
                     // modelo repite la llamada. Solo los exitosos: re-servir
@@ -1873,6 +1934,41 @@ mod dispatch_tests {
         assert!(edit_distance_at_most_2("grep", "grepp"));
         assert!(!edit_distance_at_most_2("grep", "shell_exec"));
     }
+}
+
+/// Nota que reemplaza al resultado en caché cuando el modelo repite una
+/// llamada idéntica por segunda vez o más con el resultado todavía a la
+/// vista (ver `RepeatState`). `calls` es el total de llamadas idénticas,
+/// contando la original. Para un `read_file` paginado dice con qué `offset`
+/// seguir, que es el dato que el modelo no estaba usando.
+fn repeated_call_nudge(name: &str, previous: &str, calls: u32) -> String {
+    let mut out = format!(
+        "You have now called '{name}' with these exact arguments {calls} times in this turn. \
+         The result is identical and was already returned to you in full above, so it is not \
+         repeated here and the tool was not run again."
+    );
+    match (name, next_page_offset(previous)) {
+        ("read_file", Some(offset)) => out.push_str(&format!(
+            " That result is only the first part of the file. To see the rest, call read_file \
+             with \"offset\": {offset} (same path). If you are looking for a specific line, \
+             use grep to get its line number and pass that as \"offset\"."
+        )),
+        _ => out.push_str(
+            " Do something different: use the result you already have, call the tool with \
+             different arguments, or answer in text.",
+        ),
+    }
+    out
+}
+
+/// El `offset` de continuación que anuncia el pie de un `read_file`
+/// paginado ("… call read_file again with offset=N to continue]").
+fn next_page_offset(read_file_result: &str) -> Option<usize> {
+    let tail = read_file_result
+        .rsplit_once("call read_file again with offset=")?
+        .1;
+    let digits: String = tail.chars().take_while(char::is_ascii_digit).collect();
+    digits.parse().ok()
 }
 
 #[cfg(test)]
@@ -2729,6 +2825,202 @@ mod tests {
         }
 
         let _ = tokio::fs::remove_dir_all(&dir).await;
+    }
+
+    /// Guion de un modelo que emite, ronda por ronda, una llamada a `echo`
+    /// con cada texto dado y termina con una respuesta de texto.
+    fn echo_script(texts: &[&str]) -> ScriptedModel {
+        let mut rounds: Vec<Vec<CompletionEvent>> = texts
+            .iter()
+            .enumerate()
+            .map(|(i, text)| {
+                vec![
+                    CompletionEvent::ToolCallRequested {
+                        id: format!("call-{}", i + 1),
+                        name: "echo".to_string(),
+                        arguments: serde_json::json!({ "text": text }),
+                    },
+                    CompletionEvent::Done,
+                ]
+            })
+            .collect();
+        rounds.push(vec![
+            CompletionEvent::TextDelta("done".to_string()),
+            CompletionEvent::Done,
+        ]);
+        ScriptedModel::new(rounds)
+    }
+
+    async fn completed_results(dir: &std::path::Path, session: &SessionId) -> Vec<ToolResult> {
+        let events = FileSessionStore::new(dir.to_path_buf())
+            .load(session)
+            .await
+            .expect("load events");
+        events
+            .into_iter()
+            .filter_map(|e| match e {
+                AgentEvent::ToolCallCompleted { result, .. } => Some(result),
+                _ => None,
+            })
+            .collect()
+    }
+
+    /// Qwen4-35B-A3B en Nitro (2026-12-19): 13 `read_file` idénticos
+    /// seguidos, cada uno respondido con las mismas ~2.000 tokens desde la
+    /// caché, hasta el timeout. La primera repetición sigue trayendo el
+    /// resultado; desde la segunda, con ese resultado todavía a la vista,
+    /// llega una nota corta y no el contenido.
+    #[tokio::test]
+    async fn the_second_identical_repeat_gets_a_short_nudge_instead_of_the_content_again() {
+        let (store, dir) = temp_store();
+        let session = SessionId::new();
+        let invocations = Arc::new(AtomicU32::new(0));
+        let engine = Engine::new(
+            Box::new(echo_script(&["hi", "hi", "hi", "hi", "hi"])),
+            ToolRegistry::new(vec![Box::new(EchoToolProvider::new(Arc::clone(
+                &invocations,
+            )))]),
+            Arc::new(store),
+            Box::new(SimpleContextCompactor::default()),
+            Box::new(TestNotifier::new()),
+            "system prompt".to_string(),
+            1024,
+        );
+        engine
+            .run_turn(&session, "echo hi", &mut NoopObserver)
+            .await
+            .expect("turn should succeed");
+
+        assert_eq!(
+            invocations.load(Ordering::SeqCst),
+            1,
+            "la tool corre una sola vez"
+        );
+        let results = completed_results(&dir, &session).await;
+        assert_eq!(results.len(), 5);
+        let original = &results[0].content;
+        // Primera repetición: el resultado, desde caché.
+        assert!(!results[1].is_error);
+        assert!(results[1].content.contains(original.as_str()));
+        // Segunda y tercera: nota corta, sin el contenido.
+        for (result, calls) in [(&results[2], 3), (&results[3], 4), (&results[4], 5)] {
+            assert!(!result.is_error, "la nota no cuenta como fallo de la tool");
+            assert!(
+                !result.content.contains(original.as_str()),
+                "no debe reenviar el contenido: {}",
+                result.content
+            );
+            assert!(result.content.contains(&format!("{calls} times")));
+            assert!(result.content.contains("Do something different"));
+        }
+        // La nota del harness sale una sola vez, cuando la primera nota en
+        // el resultado ya fue ignorada (tercera repetición).
+        let events = FileSessionStore::new(dir.clone())
+            .load(&session)
+            .await
+            .expect("load events");
+        let loop_notes: Vec<&String> = events
+            .iter()
+            .filter_map(|e| match e {
+                AgentEvent::HarnessNote { kind, text } if kind == "repeated_call_loop" => {
+                    Some(text)
+                }
+                _ => None,
+            })
+            .collect();
+        assert_eq!(loop_notes.len(), 1);
+        assert!(loop_notes[0].contains("stuck in a loop"));
+        assert!(loop_notes[0].contains("4 times"));
+        let _ = tokio::fs::remove_dir_all(&dir).await;
+    }
+
+    /// La razón por la que la repetición se sirve desde caché (roam,
+    /// 2026-07-26) sigue en pie: si desde la última entrega completa pasaron
+    /// tantas observaciones como las que el colapso ACI conserva, el
+    /// resultado pudo salir del contexto y se vuelve a servir entero.
+    #[tokio::test]
+    async fn a_repeat_after_the_full_observation_window_is_served_in_full_again() {
+        let (store, dir) = temp_store();
+        let session = SessionId::new();
+        let invocations = Arc::new(AtomicU32::new(0));
+        let engine = Engine::new(
+            Box::new(echo_script(&["hi", "hi", "a", "b", "c", "hi"])),
+            ToolRegistry::new(vec![Box::new(EchoToolProvider::new(Arc::clone(
+                &invocations,
+            )))]),
+            Arc::new(store),
+            Box::new(SimpleContextCompactor::default()),
+            Box::new(TestNotifier::new()),
+            "system prompt".to_string(),
+            1024,
+        )
+        .with_tactical_full_observations(3);
+        engine
+            .run_turn(&session, "echo", &mut NoopObserver)
+            .await
+            .expect("turn should succeed");
+
+        let results = completed_results(&dir, &session).await;
+        assert_eq!(results.len(), 6);
+        let original = &results[0].content;
+        let late_repeat = &results[5];
+        assert!(!late_repeat.is_error);
+        assert!(late_repeat.content.contains(original.as_str()));
+        assert!(late_repeat.content.contains("caché"));
+        let _ = tokio::fs::remove_dir_all(&dir).await;
+    }
+
+    /// `+ablate:no-repeat-nudge`: con la escalada apagada, toda repetición
+    /// vuelve a recibir el resultado completo, como antes del 2026-12-19.
+    #[tokio::test]
+    async fn with_the_nudge_disabled_every_repeat_is_served_from_cache() {
+        let (store, dir) = temp_store();
+        let session = SessionId::new();
+        let invocations = Arc::new(AtomicU32::new(0));
+        let engine = Engine::new(
+            Box::new(echo_script(&["hi", "hi", "hi", "hi", "hi"])),
+            ToolRegistry::new(vec![Box::new(EchoToolProvider::new(Arc::clone(
+                &invocations,
+            )))]),
+            Arc::new(store),
+            Box::new(SimpleContextCompactor::default()),
+            Box::new(TestNotifier::new()),
+            "system prompt".to_string(),
+            1024,
+        )
+        .with_repeated_call_nudge(false);
+        engine
+            .run_turn(&session, "echo hi", &mut NoopObserver)
+            .await
+            .expect("turn should succeed");
+
+        assert_eq!(invocations.load(Ordering::SeqCst), 1);
+        let results = completed_results(&dir, &session).await;
+        assert_eq!(results.len(), 5);
+        let original = results[0].content.clone();
+        for repeat in &results[1..] {
+            assert!(!repeat.is_error);
+            assert!(repeat.content.contains(original.as_str()));
+            assert!(repeat.content.contains("caché"));
+        }
+        let _ = tokio::fs::remove_dir_all(&dir).await;
+    }
+
+    #[test]
+    fn the_nudge_for_a_paginated_read_file_names_the_next_offset() {
+        let page = "[lines 1-200 of 323]\nfn a() {}\n\n[123 more lines below — call read_file again with offset=201 to continue]";
+        assert_eq!(next_page_offset(page), Some(201));
+        let nudge = repeated_call_nudge("read_file", page, 3);
+        assert!(nudge.contains("3 times"));
+        assert!(nudge.contains("\"offset\": 201"), "{nudge}");
+        assert!(!nudge.contains("fn a()"));
+        // Un archivo que cupo entero no tiene pie de página: nota genérica.
+        assert_eq!(next_page_offset("fn a() {}\n"), None);
+        assert!(
+            repeated_call_nudge("read_file", "fn a() {}\n", 3).contains("Do something different")
+        );
+        // El pie de otra tool no se interpreta como paginación de read_file.
+        assert!(repeated_call_nudge("grep", page, 3).contains("Do something different"));
     }
 
     /// F6 (docs/AUDITORIA-2026-07-v3.md): `read_file(x)` → `write_file(x)`

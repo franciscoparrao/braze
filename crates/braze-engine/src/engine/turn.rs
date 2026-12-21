@@ -6,6 +6,28 @@
 
 use super::*;
 
+/// Estado de una llamada (nombre, argumentos) que el modelo repite idéntica
+/// dentro de un turno.
+///
+/// La primera repetición se responde con el resultado en caché completo
+/// (el colapso ACI pudo haberlo sacado del contexto — roam, 2026-07-26).
+/// Pero re-servirlo SIEMPRE alimenta un bucle: Qwen4-35B-A3B (Nitro,
+/// 2026-12-19) pidió 13 veces el mismo `read_file` sin `offset` cuando su
+/// objetivo estaba en la línea 206 de un archivo paginado de a 200, y cada
+/// vuelta recibió las mismas ~2.000 tokens hasta agotar los 900 s. Desde la
+/// segunda repetición, si el resultado completo se entregó hace menos
+/// observaciones que la ventana que el colapso respeta, se responde con una
+/// nota corta que dice qué hacer distinto (para `read_file`, con qué
+/// `offset` seguir).
+#[derive(Debug, Clone, Copy, Default)]
+pub(super) struct RepeatState {
+    /// Repeticiones idénticas vistas (sin contar la llamada original).
+    pub(super) repeats: u32,
+    /// Valor de `observation_seq` cuando el resultado completo se entregó
+    /// por última vez (la llamada original o un re-servido desde caché).
+    pub(super) last_full_seq: usize,
+}
+
 /// Per-turn mutable state `dispatch_tool_calls` threads across every round
 /// of one `run_turn` call — bundled into one struct rather than a growing
 /// list of `&mut` parameters. Constructed fresh in `run_turn` and never
@@ -28,6 +50,15 @@ pub(super) struct TurnDispatchState {
     /// (visto en vivo contra roam, 2026-07-26 — el modelo gastó 4
     /// llamadas y abandonó el turno).
     pub(super) seen_calls: HashMap<(String, String), Option<String>>,
+    /// Cuántas veces se repitió cada llamada idéntica en ESTE turno y en
+    /// qué observación se le entregó por última vez su resultado completo
+    /// — ver [`RepeatState`]. Se limpia junto con `seen_calls`.
+    pub(super) repeat_state: HashMap<(String, String), RepeatState>,
+    /// Llamadas a tools vistas en este turno (cada una produce una
+    /// observación): el reloj con que `repeat_state` decide si el
+    /// resultado completo sigue dentro de la ventana que el colapso ACI
+    /// no toca.
+    pub(super) observation_seq: usize,
     /// Every `tool_use` id already in this session's history plus every
     /// one minted so far this turn — see `ensure_unique_tool_call_id` and
     /// N-14, docs/AUDITORIA-2026-07-v2.md.
@@ -275,6 +306,8 @@ impl Engine {
         let mut dispatch_state = TurnDispatchState {
             schema_retry_counts: HashMap::new(),
             seen_calls: HashMap::new(),
+            repeat_state: HashMap::new(),
+            observation_seq: 0,
             known_tool_call_ids: Self::existing_tool_call_ids(&existing_events),
             reads_by_path: HashMap::new(),
             runs_by_command: HashMap::new(),

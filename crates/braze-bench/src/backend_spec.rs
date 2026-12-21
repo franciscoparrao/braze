@@ -784,6 +784,10 @@ pub struct AblationOverrides {
     /// `+ablate:strict-edit` — disables `edit_file`'s fuzzy matching
     /// ladder, rungs 2-3 (`LocalToolsProvider::with_edit_strict_mode(true)`).
     pub edit_strict_mode: bool,
+    /// `+ablate:no-repeat-nudge` — apaga la escalada ante llamadas
+    /// idénticas repetidas (`Engine::with_repeated_call_nudge(false)`):
+    /// toda repetición vuelve a recibir el resultado completo desde caché.
+    pub disable_repeat_nudge: bool,
     /// `+ablate:best-of-n=N` — overrides `Config::best_of_n`.
     pub best_of_n: Option<usize>,
     /// `+ablate:tactical-window=N` — overrides `Config::tactical_window`.
@@ -1002,7 +1006,7 @@ impl AblationOverrides {
     /// `recognized_keys_lists_every_parseable_key` now pins the two in
     /// sync.
     const RECOGNIZED_KEYS: &'static str = "no-rescue, no-post-edit-check, no-syntactic-gate, strict-edit, \
-         no-caching, no-prune, no-planner, no-lead, no-compaction, no-harness-notes, no-spill, no-sc-route, \
+         no-caching, no-prune, no-planner, no-lead, no-compaction, no-harness-notes, no-spill, no-sc-route, no-repeat-nudge, \
          task-list, argv-coerce, explore, editor, edit-fence, prompt-tools, constrained-tools, project-memory, lead-summary, verify-gate=N, ttc=N, best-of-n=N, \
          tactical-window=N, tactical-threshold=N, full-observations=N, \
          tool-search-threshold=N, lead-turns=N, lead-threshold=N, lead-window=N, \
@@ -1024,6 +1028,7 @@ impl AblationOverrides {
                 "no-post-edit-check" => out.disable_post_edit_check = true,
                 "no-syntactic-gate" => out.disable_syntactic_edit_gate = true,
                 "no-spill" => out.disable_tool_output_spill = true,
+                "no-repeat-nudge" => out.disable_repeat_nudge = true,
                 "strict-edit" => out.edit_strict_mode = true,
                 "no-caching" => out.disable_prompt_caching = true,
                 "no-prune" => out.disable_observation_collapse = true,
@@ -1140,6 +1145,9 @@ impl AblationOverrides {
         }
         if self.disable_tool_output_spill {
             parts.push("no-spill".to_string());
+        }
+        if self.disable_repeat_nudge {
+            parts.push("no-repeat-nudge".to_string());
         }
         if self.edit_strict_mode {
             parts.push("strict-edit".to_string());

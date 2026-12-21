@@ -1,0 +1,40 @@
+braze-bench: BRAZE_BENCH_KEEP_SESSIONS activo — sandbox y transcripciones de cada run se preservan en braze-bench-preserved-sessions/ (no se borran por defecto — limpiar a mano cuando ya no se necesiten)
+Corriendo 3 repetición(es) por (tarea, backend) — timeout 900s por intento.
+-> zen:qwen4 :: editar_lote_34_tarde (rep 1/3)
+-> zen:qwen4 :: editar_lote_34_tarde (rep 2/3)
+-> zen:qwen4 :: editar_lote_34_tarde (rep 3/3)
+-> zen:qwen4 :: editar_lote_25_lejano (rep 1/3)
+-> zen:qwen4 :: editar_lote_25_lejano (rep 2/3)
+-> zen:qwen4 :: editar_lote_25_lejano (rep 3/3)
+-> zen:qwen4 :: editar_lote_39_lejano (rep 1/3)
+-> zen:qwen4 :: editar_lote_39_lejano (rep 2/3)
+-> zen:qwen4 :: editar_lote_39_lejano (rep 3/3)
+
+== Resultados por tarea ==
+[FAIL] editar_lote_34_tarde     zen:qwen4            248240ms  rounds=9 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=56451 tokens_out=530 [AssertionMaxRounds]
+[PASS] editar_lote_34_tarde     zen:qwen4            (rep 2)  81913ms  rounds=5 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=24058 tokens_out=346
+[PASS] editar_lote_34_tarde     zen:qwen4            (rep 3) 175478ms  rounds=8 tool_calls=7  schema_fail=0  exec_fail=0  denied=0  tokens_in=51839 tokens_out=436
+[PASS] editar_lote_25_lejano    zen:qwen4            223191ms  rounds=8 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=54722 tokens_out=531
+[PASS] editar_lote_25_lejano    zen:qwen4            (rep 2) 187681ms  rounds=8 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=54722 tokens_out=536
+[FAIL] editar_lote_25_lejano    zen:qwen4            (rep 3) 335270ms  rounds=14 tool_calls=13  schema_fail=0  exec_fail=0  denied=0  tokens_in=81958 tokens_out=746 [AssertionMaxRounds]
+[PASS] editar_lote_39_lejano    zen:qwen4            118103ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=0  denied=0  tokens_in=50977 tokens_out=497
+[FAIL] editar_lote_39_lejano    zen:qwen4            (rep 2) 351170ms  rounds=17 tool_calls=16  schema_fail=0  exec_fail=0  denied=0  tokens_in=85068 tokens_out=822 [AssertionMaxRounds]
+[PASS] editar_lote_39_lejano    zen:qwen4            (rep 3) 123373ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=43617 tokens_out=358
+
+== Comparación por backend ==
+backend                  pass_rate[95%CI]   strict avg_rounds       avg_ms  median_ms     avg_tok_in      avg_tok_out       schema_fail      exec_fail     denied  harness_err   rescues   escalat   compact   sumfall   cost_usd
+zen:qwen4                    6/9 [35,88]%      6/9      9.1       204935     187681          55935              534                 0              0          0            0         0         0         0         0          -
+
+== Confiabilidad pass^k (tau-bench: k intentos, TODOS pasan) ==
+zen:qwen4                k=2 33.3%  k=3 0.0%
+
+== Estabilidad por ítem (robusto / frágil, sobre repeticiones) ==
+backend                    robusto    frágil   robusto-mal    robusta      media    optimista     suerte
+zen:qwen4                      0/3       3/3           0/3      0.000      0.667        1.000       1.00
+(robusto = pasa en TODAS las repeticiones; 'suerte' = fracción de lo acreditado por la media que no sobrevive a repetir. Un delta de A/B menor que la banda robusta→optimista no es interpretable.)
+
+== Comparación por skill ==
+backend                  skill                pass_rate avg_rounds     avg_ms  median_ms avg_tok_out   rescues   escalat   compact   sumfall   cost_usd
+zen:qwen4                localizacion               6/9      9.1     204935     187681         534         0         0         0         0          -
+
+Resultados JSON escritos en sweep-qwen4-35b-a3b-q3kxl-disc-bucle-np1-nocache-nudge2-2026-12-19.json

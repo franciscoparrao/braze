@@ -1,0 +1,234 @@
+Corriendo 3 repetición(es) por (tarea, backend) — timeout 900s por intento.
+-> zen:qwen4 :: borrar_2_funciones (rep 1/3)
+-> zen:qwen4 :: borrar_2_funciones (rep 2/3)
+-> zen:qwen4 :: borrar_2_funciones (rep 3/3)
+-> zen:qwen4 :: borrar_6_funciones (rep 1/3)
+-> zen:qwen4 :: borrar_6_funciones (rep 2/3)
+-> zen:qwen4 :: borrar_6_funciones (rep 3/3)
+-> zen:qwen4 :: borrar_12_funciones (rep 1/3)
+-> zen:qwen4 :: borrar_12_funciones (rep 2/3)
+-> zen:qwen4 :: borrar_12_funciones (rep 3/3)
+-> zen:qwen4 :: borrar_20_funciones (rep 1/3)
+-> zen:qwen4 :: borrar_20_funciones (rep 2/3)
+-> zen:qwen4 :: borrar_20_funciones (rep 3/3)
+-> zen:qwen4 :: borrar_30_funciones (rep 1/3)
+-> zen:qwen4 :: borrar_30_funciones (rep 2/3)
+-> zen:qwen4 :: borrar_30_funciones (rep 3/3)
+-> zen:qwen4 :: mover_1_funciones (rep 1/3)
+-> zen:qwen4 :: mover_1_funciones (rep 2/3)
+-> zen:qwen4 :: mover_1_funciones (rep 3/3)
+-> zen:qwen4 :: mover_3_funciones (rep 1/3)
+-> zen:qwen4 :: mover_3_funciones (rep 2/3)
+-> zen:qwen4 :: mover_3_funciones (rep 3/3)
+-> zen:qwen4 :: mover_8_funciones (rep 1/3)
+-> zen:qwen4 :: mover_8_funciones (rep 2/3)
+-> zen:qwen4 :: mover_8_funciones (rep 3/3)
+-> zen:qwen4 :: editar_lote_3_temprano (rep 1/3)
+-> zen:qwen4 :: editar_lote_3_temprano (rep 2/3)
+-> zen:qwen4 :: editar_lote_3_temprano (rep 3/3)
+-> zen:qwen4 :: editar_lote_17_medio (rep 1/3)
+-> zen:qwen4 :: editar_lote_17_medio (rep 2/3)
+-> zen:qwen4 :: editar_lote_17_medio (rep 3/3)
+-> zen:qwen4 :: editar_lote_34_tarde (rep 1/3)
+-> zen:qwen4 :: editar_lote_34_tarde (rep 2/3)
+-> zen:qwen4 :: editar_lote_34_tarde (rep 3/3)
+-> zen:qwen4 :: renombrar_campo_2_usos (rep 1/3)
+-> zen:qwen4 :: renombrar_campo_2_usos (rep 2/3)
+-> zen:qwen4 :: renombrar_campo_2_usos (rep 3/3)
+-> zen:qwen4 :: renombrar_campo_5_usos (rep 1/3)
+-> zen:qwen4 :: renombrar_campo_5_usos (rep 2/3)
+-> zen:qwen4 :: renombrar_campo_5_usos (rep 3/3)
+-> zen:qwen4 :: renombrar_campo_10_usos (rep 1/3)
+-> zen:qwen4 :: renombrar_campo_10_usos (rep 2/3)
+-> zen:qwen4 :: renombrar_campo_10_usos (rep 3/3)
+-> zen:qwen4 :: arreglar_1_errores (rep 1/3)
+-> zen:qwen4 :: arreglar_1_errores (rep 2/3)
+-> zen:qwen4 :: arreglar_1_errores (rep 3/3)
+-> zen:qwen4 :: arreglar_2_errores (rep 1/3)
+-> zen:qwen4 :: arreglar_2_errores (rep 2/3)
+-> zen:qwen4 :: arreglar_2_errores (rep 3/3)
+-> zen:qwen4 :: arreglar_3_errores (rep 1/3)
+-> zen:qwen4 :: arreglar_3_errores (rep 2/3)
+-> zen:qwen4 :: arreglar_3_errores (rep 3/3)
+-> zen:qwen4 :: arreglar_4_errores (rep 1/3)
+-> zen:qwen4 :: arreglar_4_errores (rep 2/3)
+-> zen:qwen4 :: arreglar_4_errores (rep 3/3)
+-> zen:qwen4 :: preservar_vecino_0 (rep 1/3)
+-> zen:qwen4 :: preservar_vecino_0 (rep 2/3)
+-> zen:qwen4 :: preservar_vecino_0 (rep 3/3)
+-> zen:qwen4 :: preservar_vecino_1 (rep 1/3)
+-> zen:qwen4 :: preservar_vecino_1 (rep 2/3)
+-> zen:qwen4 :: preservar_vecino_1 (rep 3/3)
+-> zen:qwen4 :: preservar_vecino_2 (rep 1/3)
+-> zen:qwen4 :: preservar_vecino_2 (rep 2/3)
+-> zen:qwen4 :: preservar_vecino_2 (rep 3/3)
+-> zen:qwen4 :: fix_dos_errores_una_linea (rep 1/3)
+-> zen:qwen4 :: fix_dos_errores_una_linea (rep 2/3)
+-> zen:qwen4 :: fix_dos_errores_una_linea (rep 3/3)
+-> zen:qwen4 :: localizar_y_editar_archivo_largo (rep 1/3)
+-> zen:qwen4 :: localizar_y_editar_archivo_largo (rep 2/3)
+-> zen:qwen4 :: localizar_y_editar_archivo_largo (rep 3/3)
+-> zen:qwen4 :: agregar_metodo_a_impl_existente (rep 1/3)
+-> zen:qwen4 :: agregar_metodo_a_impl_existente (rep 2/3)
+-> zen:qwen4 :: agregar_metodo_a_impl_existente (rep 3/3)
+-> zen:qwen4 :: mover_item_a_modulo_nuevo (rep 1/3)
+-> zen:qwen4 :: mover_item_a_modulo_nuevo (rep 2/3)
+-> zen:qwen4 :: mover_item_a_modulo_nuevo (rep 3/3)
+-> zen:qwen4 :: cambio_coordinado_dos_archivos (rep 1/3)
+-> zen:qwen4 :: cambio_coordinado_dos_archivos (rep 2/3)
+-> zen:qwen4 :: cambio_coordinado_dos_archivos (rep 3/3)
+-> zen:qwen4 :: borrar_bloque_deprecado (rep 1/3)
+-> zen:qwen4 :: borrar_bloque_deprecado (rep 2/3)
+-> zen:qwen4 :: borrar_bloque_deprecado (rep 3/3)
+-> zen:qwen4 :: mover_almacen_completo (rep 1/3)
+-> zen:qwen4 :: mover_almacen_completo (rep 2/3)
+-> zen:qwen4 :: mover_almacen_completo (rep 3/3)
+-> zen:qwen4 :: tres_archivos_coordinados (rep 1/3)
+-> zen:qwen4 :: tres_archivos_coordinados (rep 2/3)
+-> zen:qwen4 :: tres_archivos_coordinados (rep 3/3)
+-> zen:qwen4 :: contar_metodos_de_almacen (rep 1/3)
+-> zen:qwen4 :: contar_metodos_de_almacen (rep 2/3)
+-> zen:qwen4 :: contar_metodos_de_almacen (rep 3/3)
+-> zen:qwen4 :: reportar_campo_de_item (rep 1/3)
+-> zen:qwen4 :: reportar_campo_de_item (rep 2/3)
+-> zen:qwen4 :: reportar_campo_de_item (rep 3/3)
+-> zen:qwen4 :: localizar_funcion_por_valor (rep 1/3)
+-> zen:qwen4 :: localizar_funcion_por_valor (rep 2/3)
+-> zen:qwen4 :: localizar_funcion_por_valor (rep 3/3)
+-> zen:qwen4 :: editar_lote_25_lejano (rep 1/3)
+-> zen:qwen4 :: editar_lote_25_lejano (rep 2/3)
+-> zen:qwen4 :: editar_lote_25_lejano (rep 3/3)
+-> zen:qwen4 :: editar_lote_39_lejano (rep 1/3)
+-> zen:qwen4 :: editar_lote_39_lejano (rep 2/3)
+-> zen:qwen4 :: editar_lote_39_lejano (rep 3/3)
+
+== Resultados por tarea ==
+[PASS] borrar_2_funciones       zen:qwen4             54315ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=11519 tokens_out=478
+[PASS] borrar_2_funciones       zen:qwen4            (rep 2)  53237ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=11519 tokens_out=467
+[PASS] borrar_2_funciones       zen:qwen4            (rep 3)  60512ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=11519 tokens_out=466
+[PASS] borrar_6_funciones       zen:qwen4            165308ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=1  denied=0  tokens_in=14060 tokens_out=1116
+[PASS] borrar_6_funciones       zen:qwen4            (rep 2) 165956ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=18182 tokens_out=1111
+[PASS] borrar_6_funciones       zen:qwen4            (rep 3) 205602ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=18334 tokens_out=1185
+[PASS] borrar_12_funciones      zen:qwen4            265479ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=21500 tokens_out=1168
+[PASS] borrar_12_funciones      zen:qwen4            (rep 2) 214398ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=1  denied=0  tokens_in=16593 tokens_out=1102
+[PASS] borrar_12_funciones      zen:qwen4            (rep 3) 247217ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=22414 tokens_out=1611
+[PASS] borrar_20_funciones      zen:qwen4            293244ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=21574 tokens_out=1743
+[PASS] borrar_20_funciones      zen:qwen4            (rep 2) 283758ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=26177 tokens_out=1168
+[PASS] borrar_20_funciones      zen:qwen4            (rep 3) 281254ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=25996 tokens_out=1206
+[PASS] borrar_30_funciones      zen:qwen4            487104ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=44334 tokens_out=1318
+[PASS] borrar_30_funciones      zen:qwen4            (rep 2) 469764ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=44295 tokens_out=1363
+[PASS] borrar_30_funciones      zen:qwen4            (rep 3) 414610ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=35703 tokens_out=1317
+[PASS] mover_1_funciones        zen:qwen4            119458ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=18008 tokens_out=548
+[PASS] mover_1_funciones        zen:qwen4            (rep 2) 131195ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=18162 tokens_out=493
+[PASS] mover_1_funciones        zen:qwen4            (rep 3) 130620ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=18132 tokens_out=509
+[PASS] mover_3_funciones        zen:qwen4            173492ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=19204 tokens_out=822
+[PASS] mover_3_funciones        zen:qwen4            (rep 2) 177624ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=19234 tokens_out=822
+[PASS] mover_3_funciones        zen:qwen4            (rep 3) 191658ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=19029 tokens_out=828
+[PASS] mover_8_funciones        zen:qwen4            212747ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=21073 tokens_out=1410
+[PASS] mover_8_funciones        zen:qwen4            (rep 2) 206141ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=21043 tokens_out=1403
+[PASS] mover_8_funciones        zen:qwen4            (rep 3) 208158ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=21073 tokens_out=1413
+[PASS] editar_lote_3_temprano   zen:qwen4            237199ms  rounds=5 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=25447 tokens_out=337
+[PASS] editar_lote_3_temprano   zen:qwen4            (rep 2) 227998ms  rounds=5 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=25447 tokens_out=333
+[PASS] editar_lote_3_temprano   zen:qwen4            (rep 3) 229022ms  rounds=5 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=25447 tokens_out=346
+[PASS] editar_lote_17_medio     zen:qwen4            173769ms  rounds=4 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=17344 tokens_out=352
+[PASS] editar_lote_17_medio     zen:qwen4            (rep 2) 172237ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=23492 tokens_out=330
+[FAIL] editar_lote_17_medio     zen:qwen4            (rep 3) 900003ms  rounds=8 tool_calls=9  schema_fail=0  exec_fail=0  denied=0  tokens_in=59332 tokens_out=366 [Timeout] (error: task exceeded its time budget)
+[FAIL] editar_lote_34_tarde     zen:qwen4            900003ms  rounds=8 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=70458 tokens_out=240 [Timeout] (error: task exceeded its time budget)
+[FAIL] editar_lote_34_tarde     zen:qwen4            (rep 2) 900001ms  rounds=8 tool_calls=9  schema_fail=0  exec_fail=0  denied=0  tokens_in=68571 tokens_out=267 [Timeout] (error: task exceeded its time budget)
+[PASS] editar_lote_34_tarde     zen:qwen4            (rep 3) 299280ms  rounds=5 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=24221 tokens_out=303
+[PASS] renombrar_campo_2_usos   zen:qwen4            485840ms  rounds=9 tool_calls=11  schema_fail=0  exec_fail=1  denied=0  tokens_in=28857 tokens_out=866
+[PASS] renombrar_campo_2_usos   zen:qwen4            (rep 2) 442578ms  rounds=9 tool_calls=10  schema_fail=0  exec_fail=1  denied=0  tokens_in=27411 tokens_out=873
+[PASS] renombrar_campo_2_usos   zen:qwen4            (rep 3) 411046ms  rounds=9 tool_calls=10  schema_fail=0  exec_fail=1  denied=0  tokens_in=27411 tokens_out=885
+[FAIL] renombrar_campo_5_usos   zen:qwen4            900002ms  rounds=11 tool_calls=23  schema_fail=0  exec_fail=3  denied=0  tokens_in=45835 tokens_out=1598 [Timeout] (error: task exceeded its time budget)
+[PASS] renombrar_campo_5_usos   zen:qwen4            (rep 2) 197002ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=19350 tokens_out=1337
+[PASS] renombrar_campo_5_usos   zen:qwen4            (rep 3) 195963ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=19350 tokens_out=1307
+[PASS] renombrar_campo_10_usos  zen:qwen4            280393ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=22226 tokens_out=1477
+[PASS] renombrar_campo_10_usos  zen:qwen4            (rep 2) 236171ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=21476 tokens_out=1466
+[PASS] renombrar_campo_10_usos  zen:qwen4            (rep 3) 248298ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=21476 tokens_out=1465
+[PASS] arreglar_1_errores       zen:qwen4             83778ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=7055 tokens_out=203
+[PASS] arreglar_1_errores       zen:qwen4            (rep 2) 120831ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=2  denied=0  tokens_in=13542 tokens_out=299
+[PASS] arreglar_1_errores       zen:qwen4            (rep 3)  82177ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=7058 tokens_out=192
+[PASS] arreglar_2_errores       zen:qwen4            413951ms  rounds=7 tool_calls=8  schema_fail=0  exec_fail=2  denied=0  tokens_in=22859 tokens_out=579
+[PASS] arreglar_2_errores       zen:qwen4            (rep 2) 439185ms  rounds=7 tool_calls=8  schema_fail=0  exec_fail=2  denied=0  tokens_in=24560 tokens_out=594
+[PASS] arreglar_2_errores       zen:qwen4            (rep 3) 346760ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=22431 tokens_out=532
+[PASS] arreglar_3_errores       zen:qwen4            651974ms  rounds=10 tool_calls=12  schema_fail=0  exec_fail=2  denied=0  tokens_in=38019 tokens_out=1007
+[PASS] arreglar_3_errores       zen:qwen4            (rep 2) 662661ms  rounds=10 tool_calls=12  schema_fail=0  exec_fail=2  denied=0  tokens_in=35828 tokens_out=997
+[PASS] arreglar_3_errores       zen:qwen4            (rep 3) 554688ms  rounds=10 tool_calls=12  schema_fail=0  exec_fail=2  denied=0  tokens_in=37127 tokens_out=852
+[FAIL] arreglar_4_errores       zen:qwen4            900002ms  rounds=11 tool_calls=17  schema_fail=0  exec_fail=3  denied=0  tokens_in=44543 tokens_out=939 [Timeout] (error: task exceeded its time budget)
+[FAIL] arreglar_4_errores       zen:qwen4            (rep 2) 757952ms  rounds=11 tool_calls=13  schema_fail=0  exec_fail=3  denied=0  tokens_in=41450 tokens_out=954 [AssertionFiles]
+[PASS] arreglar_4_errores       zen:qwen4            (rep 3) 639662ms  rounds=10 tool_calls=15  schema_fail=0  exec_fail=3  denied=0  tokens_in=39754 tokens_out=1113
+[PASS] preservar_vecino_0       zen:qwen4             81169ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=9137 tokens_out=231
+[PASS] preservar_vecino_0       zen:qwen4            (rep 2)  74884ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=9137 tokens_out=229
+[PASS] preservar_vecino_0       zen:qwen4            (rep 3)  80974ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=9137 tokens_out=226
+[PASS] preservar_vecino_1       zen:qwen4             74693ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=8974 tokens_out=206
+[PASS] preservar_vecino_1       zen:qwen4            (rep 2)  78493ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=8974 tokens_out=213
+[PASS] preservar_vecino_1       zen:qwen4            (rep 3)  77013ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=8974 tokens_out=215
+[PASS] preservar_vecino_2       zen:qwen4             84136ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=9055 tokens_out=256
+[PASS] preservar_vecino_2       zen:qwen4            (rep 2) 136758ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=9055 tokens_out=249
+[PASS] preservar_vecino_2       zen:qwen4            (rep 3) 184057ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=9055 tokens_out=242
+[PASS] fix_dos_errores_una_linea zen:qwen4            542693ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=29013 tokens_out=571
+[PASS] fix_dos_errores_una_linea zen:qwen4            (rep 2) 298016ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=20992 tokens_out=517
+[PASS] fix_dos_errores_una_linea zen:qwen4            (rep 3) 490482ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=28923 tokens_out=696
+[PASS] localizar_y_editar_archivo_largo zen:qwen4            126740ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=10975 tokens_out=298
+[FAIL] localizar_y_editar_archivo_largo zen:qwen4            (rep 2) 900001ms  rounds=9 tool_calls=10  schema_fail=0  exec_fail=0  denied=0  tokens_in=67479 tokens_out=395 [Timeout] (error: task exceeded its time budget)
+[PASS] localizar_y_editar_archivo_largo zen:qwen4            (rep 3) 165365ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=10975 tokens_out=262
+[PASS] agregar_metodo_a_impl_existente zen:qwen4            147785ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=13287 tokens_out=366
+[PASS] agregar_metodo_a_impl_existente zen:qwen4            (rep 2) 154261ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=13287 tokens_out=372
+[PASS] agregar_metodo_a_impl_existente zen:qwen4            (rep 3) 149291ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=13287 tokens_out=373
+[PASS] mover_item_a_modulo_nuevo zen:qwen4            226994ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=22090 tokens_out=702
+[PASS] mover_item_a_modulo_nuevo zen:qwen4            (rep 2) 220101ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=22090 tokens_out=717
+[PASS] mover_item_a_modulo_nuevo zen:qwen4            (rep 3) 229495ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=22090 tokens_out=717
+[PASS] cambio_coordinado_dos_archivos zen:qwen4            229638ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=23033 tokens_out=593
+[PASS] cambio_coordinado_dos_archivos zen:qwen4            (rep 2) 229975ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=23033 tokens_out=588
+[PASS] cambio_coordinado_dos_archivos zen:qwen4            (rep 3) 226936ms  rounds=5 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=19297 tokens_out=576
+[PASS] borrar_bloque_deprecado  zen:qwen4            539557ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=34569 tokens_out=1405
+[PASS] borrar_bloque_deprecado  zen:qwen4            (rep 2) 522550ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=34553 tokens_out=1298
+[PASS] borrar_bloque_deprecado  zen:qwen4            (rep 3) 379465ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=29113 tokens_out=1271
+[PASS] mover_almacen_completo   zen:qwen4            524430ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=0  denied=0  tokens_in=30137 tokens_out=1368
+[PASS] mover_almacen_completo   zen:qwen4            (rep 2) 638588ms  rounds=7 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=26257 tokens_out=1412
+[PASS] mover_almacen_completo   zen:qwen4            (rep 3) 382157ms  rounds=6 tool_calls=7  schema_fail=0  exec_fail=0  denied=0  tokens_in=22537 tokens_out=1328
+[PASS] tres_archivos_coordinados zen:qwen4            271692ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=0  denied=0  tokens_in=25296 tokens_out=772
+[PASS] tres_archivos_coordinados zen:qwen4            (rep 2) 515192ms  rounds=7 tool_calls=9  schema_fail=0  exec_fail=0  denied=0  tokens_in=25093 tokens_out=856
+[FAIL] tres_archivos_coordinados zen:qwen4            (rep 3) 900002ms  rounds=7 tool_calls=12  schema_fail=0  exec_fail=0  denied=0  tokens_in=43855 tokens_out=352 [Timeout] (error: task exceeded its time budget)
+[PASS] contar_metodos_de_almacen zen:qwen4             70714ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=5991 tokens_out=60
+[PASS] contar_metodos_de_almacen zen:qwen4            (rep 2)  67793ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=5991 tokens_out=60
+[PASS] contar_metodos_de_almacen zen:qwen4            (rep 3)  61886ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=4222 tokens_out=31
+[PASS] reportar_campo_de_item   zen:qwen4             56917ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=4210 tokens_out=35
+[PASS] reportar_campo_de_item   zen:qwen4            (rep 2)  56833ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=4210 tokens_out=33
+[PASS] reportar_campo_de_item   zen:qwen4            (rep 3)  62370ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=4210 tokens_out=35
+[PASS] localizar_funcion_por_valor zen:qwen4            110403ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=6996 tokens_out=64
+[PASS] localizar_funcion_por_valor zen:qwen4            (rep 2) 110605ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=6996 tokens_out=64
+[PASS] localizar_funcion_por_valor zen:qwen4            (rep 3) 104435ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=6996 tokens_out=64
+[FAIL] editar_lote_25_lejano    zen:qwen4            900002ms  rounds=8 tool_calls=9  schema_fail=0  exec_fail=0  denied=0  tokens_in=70581 tokens_out=268 [Timeout] (error: task exceeded its time budget)
+[FAIL] editar_lote_25_lejano    zen:qwen4            (rep 2) 900003ms  rounds=7 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=56862 tokens_out=239 [Timeout] (error: task exceeded its time budget)
+[FAIL] editar_lote_25_lejano    zen:qwen4            (rep 3) 900003ms  rounds=8 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=72790 tokens_out=240 [Timeout] (error: task exceeded its time budget)
+[FAIL] editar_lote_39_lejano    zen:qwen4            900002ms  rounds=8 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=68701 tokens_out=236 [Timeout] (error: task exceeded its time budget)
+[FAIL] editar_lote_39_lejano    zen:qwen4            (rep 2) 900002ms  rounds=8 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=73106 tokens_out=240 [Timeout] (error: task exceeded its time budget)
+[FAIL] editar_lote_39_lejano    zen:qwen4            (rep 3) 900004ms  rounds=8 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=73106 tokens_out=239 [Timeout] (error: task exceeded its time budget)
+
+== Comparación por backend ==
+backend                  pass_rate[95%CI]   strict avg_rounds       avg_ms  median_ms     avg_tok_in      avg_tok_out       schema_fail      exec_fail     denied  harness_err   rescues   escalat   compact   sumfall   cost_usd
+zen:qwen4                 88/102 [78,92]%   88/102      6.0       336165     229258          25331              679                 0             49          5            0         0         0         0         0          -
+
+== Confiabilidad pass^k (tau-bench: k intentos, TODOS pasan) ==
+zen:qwen4                k=2 80.4%  k=3 76.5%
+
+== Estabilidad por ítem (robusto / frágil, sobre repeticiones) ==
+backend                    robusto    frágil   robusto-mal    robusta      media    optimista     suerte
+zen:qwen4                    26/34      6/34          2/34      0.765      0.863        0.941       0.11
+(robusto = pasa en TODAS las repeticiones; 'suerte' = fracción de lo acreditado por la media que no sobrevive a repetir. Un delta de A/B menor que la banda robusta→optimista no es interpretable.)
+
+== Comparación por skill ==
+backend                  skill                pass_rate avg_rounds     avg_ms  median_ms avg_tok_out   rescues   escalat   compact   sumfall   cost_usd
+zen:qwen4                escalera_borrado         15/15      5.8     244117     247217        1121         0         0         0         0          -
+zen:qwen4                escalera_movimiento        9/9      6.0     172344     177624         916         0         0         0         0          -
+zen:qwen4                localizacion              6/15      6.7     629302     900002         289         0         0         0         0          -
+zen:qwen4                consistencia               8/9      7.6     377477     280393        1253         0         0         0         0          -
+zen:qwen4                escalera_errores         10/12      7.8     471135     496936         688         0         0         0         0          -
+zen:qwen4                preservacion               9/9      4.0      96909      80974         230         0         0         0         0          -
+zen:qwen4                piso                       5/6      6.2     420550     394249         456         0         0         0         0          -
+zen:qwen4                banda                    12/12      5.6     271337     228244         748         0         0         0         0          -
+zen:qwen4                techo                      5/6      6.8     538677     519811        1015         0         0         0         0          -
+zen:qwen4                lectura                    9/9      2.6      77995      67793          50         0         0         0         0          -
+
+Resultados JSON escritos en sweep-qwen4-35b-a3b-q3kxl-discriminating-2026-12-18.json

@@ -515,6 +515,7 @@ pub async fn run_task(
     .with_tactical_compaction_threshold(tactical_compaction_threshold)
     .with_best_of_n(best_of_n)
     .with_textual_rescue_enabled(textual_rescue_enabled)
+    .with_repeated_call_nudge(!ablation.disable_repeat_nudge)
     // E1 + opencode ítem 2 (docs/AUDITORIA-2026-07-v6.md § roadmap
     // Paquete 1): the two levers the paper's ablation matrix couldn't
     // turn off before — the ACI collapse (`+ablate:no-prune`) and

@@ -407,6 +407,11 @@ pub struct Engine {
     /// see [`Engine::with_textual_rescue_enabled`]. `true` (the default)
     /// preserves the existing behavior.
     textual_rescue_enabled: bool,
+    /// Si las llamadas idénticas repetidas escalan a una nota corta (y a
+    /// una `HarnessNote`) en vez de re-servir siempre el resultado en
+    /// caché — ver `turn::RepeatState` y
+    /// [`Engine::with_repeated_call_nudge`]. `true` por defecto.
+    repeated_call_nudge: bool,
     /// see [`Engine::with_argv_coercion_enabled`]. `false` por defecto
     /// hasta que su A/B pre-registrado decida.
     argv_coercion_enabled: bool,
@@ -538,6 +543,7 @@ impl Engine {
             skills_max_body_tokens: 1200,
             skills_max_loaded_per_turn: 2,
             textual_rescue_enabled: true,
+            repeated_call_nudge: true,
             argv_coercion_enabled: false,
             envelope_parsing_enabled: false,
             edit_fence_enabled: false,
@@ -770,6 +776,15 @@ impl Engine {
     /// shape as [`Engine::with_context_budget`].
     pub fn with_textual_rescue_enabled(mut self, enabled: bool) -> Self {
         self.textual_rescue_enabled = enabled;
+        self
+    }
+
+    /// Interruptor de la escalada ante llamadas idénticas repetidas
+    /// (`+ablate:no-repeat-nudge` en el bench). Con `false` vuelve el
+    /// comportamiento anterior: toda repetición con resultado guardado se
+    /// responde con ese resultado completo desde caché.
+    pub fn with_repeated_call_nudge(mut self, enabled: bool) -> Self {
+        self.repeated_call_nudge = enabled;
         self
     }
 
