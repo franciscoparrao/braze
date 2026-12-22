@@ -571,13 +571,13 @@ julio y se basaba en `default.toml`; en la discriminante gpt-oss queda en
 de ruido alto entre corridas, así que diferencias de 3-7 celdas entre lotes
 de distinto build no separan modelos.
 
-**Uso diario desde otra máquina (2026-12-22):** `llama-server` de Qwen3.5-9B
-en Nitro abierto a la LAN (`0.0.0.0:8094`, `--api-key-file
-~/.config/braze/nitro-key`, tmux `q35srv`; no sobrevive a un reinicio). En el
-T430: `~/bin/braze-qwen35 [chat --tui | run "…"]` (usa el nombre
-`franciscoparrao-Nitro-ANV15-51.local`). Un solo slot: una sesión interactiva
-y un sweep se estorban. En braze `shell_exec` es argv sin shell (ni heredoc ni
-`~`): la receta de guardado de contexto del T430 usa ruta absoluta y `--data`.
+**Uso diario desde otra máquina (2026-12-22):** el `llama-server` de
+Qwen3.5-9B en Nitro puede servir a otras máquinas de la LAN, con clave; el
+T430 tiene un comando propio para usarlo con braze. Los datos de conexión no
+van en este repositorio (están en el estado de sesión del proyecto). Un solo
+slot: una sesión interactiva y un sweep se estorban. En braze `shell_exec` es
+argv sin shell (ni heredoc ni `~`): una receta de guardado de contexto pensada
+para Claude Code hay que adaptarla a ruta absoluta y `--data`.
 
 ### Inkling 2 Mini (Thinking Machines, 2026-11-20) — en evaluación
 
