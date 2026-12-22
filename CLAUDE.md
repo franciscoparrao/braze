@@ -559,17 +559,23 @@ Medidos en el mismo build (braze `f772f72`, llama.cpp `0e04b444`, servidor
 El 100/102 de Qwen3.5-9B de octubre NO se replicó: el brazo de control, que es
 el comportamiento de entonces, dio 90 (14 celdas distintas de las de octubre;
 cambiaron el commit de braze, el llama.cpp y los flags del servidor, sin
-aislar cuál pesa). La palanca: Qwen4 0 vs 4 discordantes (p = 0,125) y
-Qwen3.5-9B 3 vs 10 (p = 0,092); juntos 3 vs 14 (p ≈ 0,013, calculado después
-de ver los datos: indicio, no confirmación). Datos:
+aislar cuál pesa). La palanca: Qwen4 0 vs 4 discordantes (p = 0,125), con
+mecanismo verificado en transcripciones. En Qwen3.5-9B el A/B dio 3 vs 10
+(p = 0,092), pero **es ruido, no efecto**: al repetir con transcripciones las
+tres tareas que cargaban la diferencia (18 corridas,
+`docs/mecanismo-repeat-nudge-qwen35-9b-q3km-2026-12-22.*`), la palanca no se
+activó ni una vez en el brazo tratado (0 notas cortas, 0 `repeated_call_loop`)
+y los brazos quedaron 8/9 y 9/9. Consecuencia: dos brazos con el MISMO
+comportamiento efectivo difirieron en 7 celdas (90 vs 97), así que ese es el
+orden del ruido entre corridas de esta suite. No sumar los dos A/B. Datos:
 `docs/ab-repeat-nudge-qwen4-*` y `docs/ab-repeat-nudge-qwen35-9b-q3km-*`.
 Qwen3.5-9B cabe entero en los 6 GB de VRAM (prefill 580-745 tok/s) y es 1,7×
 más rápido. El párrafo de más abajo que da a gpt-oss:20b como el mejor es de
 julio y se basaba en `default.toml`; en la discriminante gpt-oss queda en
 ~74 %. Gotchas: el camino de servicio pesa tanto como el modelo (Ornith 9B dio
 4/102 por Ollama el 7-oct); la discriminante se satura arriba y tiene un piso
-de ruido alto entre corridas, así que diferencias de 3-7 celdas entre lotes
-de distinto build no separan modelos.
+de ruido alto entre corridas (hasta 7 celdas de 102 con la misma semilla), así
+que diferencias de ese tamaño no separan modelos ni palancas.
 
 **Uso diario desde otra máquina (2026-12-22):** el `llama-server` de
 Qwen3.5-9B en Nitro puede servir a otras máquinas de la LAN, con clave; el
