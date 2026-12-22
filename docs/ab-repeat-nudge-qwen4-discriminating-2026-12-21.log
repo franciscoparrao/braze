@@ -1,0 +1,457 @@
+Corriendo 3 repetición(es) por (tarea, backend) — timeout 900s por intento.
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_2_funciones (rep 1/3)
+-> zen:qwen4 :: borrar_2_funciones (rep 1/3)
+-> zen:qwen4 :: borrar_6_funciones (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_6_funciones (rep 1/3)
+-> zen:qwen4 :: borrar_12_funciones (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_12_funciones (rep 1/3)
+-> zen:qwen4 :: borrar_20_funciones (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_20_funciones (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_30_funciones (rep 1/3)
+-> zen:qwen4 :: borrar_30_funciones (rep 1/3)
+-> zen:qwen4 :: mover_1_funciones (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_1_funciones (rep 1/3)
+-> zen:qwen4 :: mover_3_funciones (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_3_funciones (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_8_funciones (rep 1/3)
+-> zen:qwen4 :: mover_8_funciones (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_3_temprano (rep 1/3)
+-> zen:qwen4 :: editar_lote_3_temprano (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_17_medio (rep 1/3)
+-> zen:qwen4 :: editar_lote_17_medio (rep 1/3)
+-> zen:qwen4 :: editar_lote_34_tarde (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_34_tarde (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: renombrar_campo_2_usos (rep 1/3)
+-> zen:qwen4 :: renombrar_campo_2_usos (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: renombrar_campo_5_usos (rep 1/3)
+-> zen:qwen4 :: renombrar_campo_5_usos (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: renombrar_campo_10_usos (rep 1/3)
+-> zen:qwen4 :: renombrar_campo_10_usos (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: arreglar_1_errores (rep 1/3)
+-> zen:qwen4 :: arreglar_1_errores (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: arreglar_2_errores (rep 1/3)
+-> zen:qwen4 :: arreglar_2_errores (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: arreglar_3_errores (rep 1/3)
+-> zen:qwen4 :: arreglar_3_errores (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: arreglar_4_errores (rep 1/3)
+-> zen:qwen4 :: arreglar_4_errores (rep 1/3)
+-> zen:qwen4 :: preservar_vecino_0 (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: preservar_vecino_0 (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: preservar_vecino_1 (rep 1/3)
+-> zen:qwen4 :: preservar_vecino_1 (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: preservar_vecino_2 (rep 1/3)
+-> zen:qwen4 :: preservar_vecino_2 (rep 1/3)
+-> zen:qwen4 :: fix_dos_errores_una_linea (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: fix_dos_errores_una_linea (rep 1/3)
+-> zen:qwen4 :: localizar_y_editar_archivo_largo (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: localizar_y_editar_archivo_largo (rep 1/3)
+-> zen:qwen4 :: agregar_metodo_a_impl_existente (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: agregar_metodo_a_impl_existente (rep 1/3)
+-> zen:qwen4 :: mover_item_a_modulo_nuevo (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_item_a_modulo_nuevo (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: cambio_coordinado_dos_archivos (rep 1/3)
+-> zen:qwen4 :: cambio_coordinado_dos_archivos (rep 1/3)
+-> zen:qwen4 :: borrar_bloque_deprecado (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_bloque_deprecado (rep 1/3)
+-> zen:qwen4 :: mover_almacen_completo (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_almacen_completo (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: tres_archivos_coordinados (rep 1/3)
+-> zen:qwen4 :: tres_archivos_coordinados (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: contar_metodos_de_almacen (rep 1/3)
+-> zen:qwen4 :: contar_metodos_de_almacen (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: reportar_campo_de_item (rep 1/3)
+-> zen:qwen4 :: reportar_campo_de_item (rep 1/3)
+-> zen:qwen4 :: localizar_funcion_por_valor (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: localizar_funcion_por_valor (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_25_lejano (rep 1/3)
+-> zen:qwen4 :: editar_lote_25_lejano (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_39_lejano (rep 1/3)
+-> zen:qwen4 :: editar_lote_39_lejano (rep 1/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_2_funciones (rep 2/3)
+-> zen:qwen4 :: borrar_2_funciones (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_6_funciones (rep 2/3)
+-> zen:qwen4 :: borrar_6_funciones (rep 2/3)
+-> zen:qwen4 :: borrar_12_funciones (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_12_funciones (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_20_funciones (rep 2/3)
+-> zen:qwen4 :: borrar_20_funciones (rep 2/3)
+-> zen:qwen4 :: borrar_30_funciones (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_30_funciones (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_1_funciones (rep 2/3)
+-> zen:qwen4 :: mover_1_funciones (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_3_funciones (rep 2/3)
+-> zen:qwen4 :: mover_3_funciones (rep 2/3)
+-> zen:qwen4 :: mover_8_funciones (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_8_funciones (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_3_temprano (rep 2/3)
+-> zen:qwen4 :: editar_lote_3_temprano (rep 2/3)
+-> zen:qwen4 :: editar_lote_17_medio (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_17_medio (rep 2/3)
+-> zen:qwen4 :: editar_lote_34_tarde (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_34_tarde (rep 2/3)
+-> zen:qwen4 :: renombrar_campo_2_usos (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: renombrar_campo_2_usos (rep 2/3)
+-> zen:qwen4 :: renombrar_campo_5_usos (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: renombrar_campo_5_usos (rep 2/3)
+-> zen:qwen4 :: renombrar_campo_10_usos (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: renombrar_campo_10_usos (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: arreglar_1_errores (rep 2/3)
+-> zen:qwen4 :: arreglar_1_errores (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: arreglar_2_errores (rep 2/3)
+-> zen:qwen4 :: arreglar_2_errores (rep 2/3)
+-> zen:qwen4 :: arreglar_3_errores (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: arreglar_3_errores (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: arreglar_4_errores (rep 2/3)
+-> zen:qwen4 :: arreglar_4_errores (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: preservar_vecino_0 (rep 2/3)
+-> zen:qwen4 :: preservar_vecino_0 (rep 2/3)
+-> zen:qwen4 :: preservar_vecino_1 (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: preservar_vecino_1 (rep 2/3)
+-> zen:qwen4 :: preservar_vecino_2 (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: preservar_vecino_2 (rep 2/3)
+-> zen:qwen4 :: fix_dos_errores_una_linea (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: fix_dos_errores_una_linea (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: localizar_y_editar_archivo_largo (rep 2/3)
+-> zen:qwen4 :: localizar_y_editar_archivo_largo (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: agregar_metodo_a_impl_existente (rep 2/3)
+-> zen:qwen4 :: agregar_metodo_a_impl_existente (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_item_a_modulo_nuevo (rep 2/3)
+-> zen:qwen4 :: mover_item_a_modulo_nuevo (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: cambio_coordinado_dos_archivos (rep 2/3)
+-> zen:qwen4 :: cambio_coordinado_dos_archivos (rep 2/3)
+-> zen:qwen4 :: borrar_bloque_deprecado (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_bloque_deprecado (rep 2/3)
+-> zen:qwen4 :: mover_almacen_completo (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_almacen_completo (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: tres_archivos_coordinados (rep 2/3)
+-> zen:qwen4 :: tres_archivos_coordinados (rep 2/3)
+-> zen:qwen4 :: contar_metodos_de_almacen (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: contar_metodos_de_almacen (rep 2/3)
+-> zen:qwen4 :: reportar_campo_de_item (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: reportar_campo_de_item (rep 2/3)
+-> zen:qwen4 :: localizar_funcion_por_valor (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: localizar_funcion_por_valor (rep 2/3)
+-> zen:qwen4 :: editar_lote_25_lejano (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_25_lejano (rep 2/3)
+-> zen:qwen4 :: editar_lote_39_lejano (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_39_lejano (rep 2/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_2_funciones (rep 3/3)
+-> zen:qwen4 :: borrar_2_funciones (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_6_funciones (rep 3/3)
+-> zen:qwen4 :: borrar_6_funciones (rep 3/3)
+-> zen:qwen4 :: borrar_12_funciones (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_12_funciones (rep 3/3)
+-> zen:qwen4 :: borrar_20_funciones (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_20_funciones (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_30_funciones (rep 3/3)
+-> zen:qwen4 :: borrar_30_funciones (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_1_funciones (rep 3/3)
+-> zen:qwen4 :: mover_1_funciones (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_3_funciones (rep 3/3)
+-> zen:qwen4 :: mover_3_funciones (rep 3/3)
+-> zen:qwen4 :: mover_8_funciones (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_8_funciones (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_3_temprano (rep 3/3)
+-> zen:qwen4 :: editar_lote_3_temprano (rep 3/3)
+-> zen:qwen4 :: editar_lote_17_medio (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_17_medio (rep 3/3)
+-> zen:qwen4 :: editar_lote_34_tarde (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_34_tarde (rep 3/3)
+-> zen:qwen4 :: renombrar_campo_2_usos (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: renombrar_campo_2_usos (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: renombrar_campo_5_usos (rep 3/3)
+-> zen:qwen4 :: renombrar_campo_5_usos (rep 3/3)
+-> zen:qwen4 :: renombrar_campo_10_usos (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: renombrar_campo_10_usos (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: arreglar_1_errores (rep 3/3)
+-> zen:qwen4 :: arreglar_1_errores (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: arreglar_2_errores (rep 3/3)
+-> zen:qwen4 :: arreglar_2_errores (rep 3/3)
+-> zen:qwen4 :: arreglar_3_errores (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: arreglar_3_errores (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: arreglar_4_errores (rep 3/3)
+-> zen:qwen4 :: arreglar_4_errores (rep 3/3)
+-> zen:qwen4 :: preservar_vecino_0 (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: preservar_vecino_0 (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: preservar_vecino_1 (rep 3/3)
+-> zen:qwen4 :: preservar_vecino_1 (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: preservar_vecino_2 (rep 3/3)
+-> zen:qwen4 :: preservar_vecino_2 (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: fix_dos_errores_una_linea (rep 3/3)
+-> zen:qwen4 :: fix_dos_errores_una_linea (rep 3/3)
+-> zen:qwen4 :: localizar_y_editar_archivo_largo (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: localizar_y_editar_archivo_largo (rep 3/3)
+-> zen:qwen4 :: agregar_metodo_a_impl_existente (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: agregar_metodo_a_impl_existente (rep 3/3)
+-> zen:qwen4 :: mover_item_a_modulo_nuevo (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_item_a_modulo_nuevo (rep 3/3)
+-> zen:qwen4 :: cambio_coordinado_dos_archivos (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: cambio_coordinado_dos_archivos (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: borrar_bloque_deprecado (rep 3/3)
+-> zen:qwen4 :: borrar_bloque_deprecado (rep 3/3)
+-> zen:qwen4 :: mover_almacen_completo (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: mover_almacen_completo (rep 3/3)
+-> zen:qwen4 :: tres_archivos_coordinados (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: tres_archivos_coordinados (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: contar_metodos_de_almacen (rep 3/3)
+-> zen:qwen4 :: contar_metodos_de_almacen (rep 3/3)
+-> zen:qwen4 :: reportar_campo_de_item (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: reportar_campo_de_item (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: localizar_funcion_por_valor (rep 3/3)
+-> zen:qwen4 :: localizar_funcion_por_valor (rep 3/3)
+-> zen:qwen4 :: editar_lote_25_lejano (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_25_lejano (rep 3/3)
+-> zen:qwen4 :: editar_lote_39_lejano (rep 3/3)
+-> zen:qwen4+ablate:no-repeat-nudge :: editar_lote_39_lejano (rep 3/3)
+
+== Resultados por tarea ==
+[PASS] borrar_2_funciones       zen:qwen4+ablate:no-repeat-nudge  84937ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=11537 tokens_out=466
+[PASS] borrar_2_funciones       zen:qwen4             55454ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=11537 tokens_out=468
+[PASS] borrar_6_funciones       zen:qwen4             74238ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=13689 tokens_out=736
+[PASS] borrar_6_funciones       zen:qwen4+ablate:no-repeat-nudge  77010ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=13729 tokens_out=734
+[PASS] borrar_12_funciones      zen:qwen4            146369ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=22603 tokens_out=1601
+[PASS] borrar_12_funciones      zen:qwen4+ablate:no-repeat-nudge 124776ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=21536 tokens_out=1144
+[PASS] borrar_20_funciones      zen:qwen4            138455ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=1  denied=0  tokens_in=24550 tokens_out=1133
+[PASS] borrar_20_funciones      zen:qwen4+ablate:no-repeat-nudge 132613ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=25944 tokens_out=1132
+[PASS] borrar_30_funciones      zen:qwen4+ablate:no-repeat-nudge 264008ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=35817 tokens_out=1358
+[PASS] borrar_30_funciones      zen:qwen4            213013ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=35817 tokens_out=1317
+[PASS] mover_1_funciones        zen:qwen4             70073ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=14942 tokens_out=498
+[PASS] mover_1_funciones        zen:qwen4+ablate:no-repeat-nudge  72512ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=18171 tokens_out=531
+[PASS] mover_3_funciones        zen:qwen4             90268ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=19135 tokens_out=874
+[PASS] mover_3_funciones        zen:qwen4+ablate:no-repeat-nudge 108228ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=19054 tokens_out=968
+[PASS] mover_8_funciones        zen:qwen4+ablate:no-repeat-nudge 130263ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=21098 tokens_out=1442
+[PASS] mover_8_funciones        zen:qwen4            128607ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=21476 tokens_out=1396
+[PASS] editar_lote_3_temprano   zen:qwen4+ablate:no-repeat-nudge  75793ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=17531 tokens_out=252
+[PASS] editar_lote_3_temprano   zen:qwen4             92760ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=26007 tokens_out=360
+[PASS] editar_lote_17_medio     zen:qwen4+ablate:no-repeat-nudge  62933ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=10984 tokens_out=260
+[PASS] editar_lote_17_medio     zen:qwen4            263530ms  rounds=8 tool_calls=7  schema_fail=0  exec_fail=0  denied=0  tokens_in=54231 tokens_out=473
+[FAIL] editar_lote_34_tarde     zen:qwen4            378418ms  rounds=16 tool_calls=15  schema_fail=0  exec_fail=0  denied=0  tokens_in=80600 tokens_out=873 [AssertionMaxRounds]
+[FAIL] editar_lote_34_tarde     zen:qwen4+ablate:no-repeat-nudge 900003ms  rounds=12 tool_calls=12  schema_fail=0  exec_fail=0  denied=0  tokens_in=133860 tokens_out=352 [Timeout] (error: task exceeded its time budget)
+[PASS] renombrar_campo_2_usos   zen:qwen4+ablate:no-repeat-nudge 202950ms  rounds=10 tool_calls=11  schema_fail=0  exec_fail=1  denied=0  tokens_in=33610 tokens_out=843
+[PASS] renombrar_campo_2_usos   zen:qwen4            156994ms  rounds=9 tool_calls=10  schema_fail=0  exec_fail=1  denied=0  tokens_in=27480 tokens_out=878
+[PASS] renombrar_campo_5_usos   zen:qwen4+ablate:no-repeat-nudge 125377ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=19405 tokens_out=1334
+[PASS] renombrar_campo_5_usos   zen:qwen4            246370ms  rounds=8 tool_calls=13  schema_fail=0  exec_fail=1  denied=0  tokens_in=30206 tokens_out=1209
+[PASS] renombrar_campo_10_usos  zen:qwen4+ablate:no-repeat-nudge 140133ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=21556 tokens_out=1456
+[PASS] renombrar_campo_10_usos  zen:qwen4            131502ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=21556 tokens_out=1455
+[PASS] arreglar_1_errores       zen:qwen4+ablate:no-repeat-nudge  36473ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=7029 tokens_out=150
+[PASS] arreglar_1_errores       zen:qwen4             37753ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=7060 tokens_out=209
+[PASS] arreglar_2_errores       zen:qwen4+ablate:no-repeat-nudge 145931ms  rounds=7 tool_calls=8  schema_fail=0  exec_fail=2  denied=0  tokens_in=24631 tokens_out=614
+[PASS] arreglar_2_errores       zen:qwen4            102491ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=18293 tokens_out=528
+[PASS] arreglar_3_errores       zen:qwen4+ablate:no-repeat-nudge 293360ms  rounds=10 tool_calls=12  schema_fail=0  exec_fail=2  denied=0  tokens_in=37820 tokens_out=1149
+[PASS] arreglar_3_errores       zen:qwen4            237802ms  rounds=9 tool_calls=11  schema_fail=0  exec_fail=2  denied=0  tokens_in=31797 tokens_out=979
+[PASS] arreglar_4_errores       zen:qwen4+ablate:no-repeat-nudge 246791ms  rounds=9 tool_calls=11  schema_fail=0  exec_fail=1  denied=0  tokens_in=34486 tokens_out=1085
+[PASS] arreglar_4_errores       zen:qwen4            238373ms  rounds=9 tool_calls=11  schema_fail=0  exec_fail=1  denied=0  tokens_in=32441 tokens_out=982
+[PASS] preservar_vecino_0       zen:qwen4             44215ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=9149 tokens_out=224
+[PASS] preservar_vecino_0       zen:qwen4+ablate:no-repeat-nudge  43145ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=9149 tokens_out=229
+[PASS] preservar_vecino_1       zen:qwen4+ablate:no-repeat-nudge  39703ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=8983 tokens_out=206
+[PASS] preservar_vecino_1       zen:qwen4             37632ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=8983 tokens_out=199
+[PASS] preservar_vecino_2       zen:qwen4+ablate:no-repeat-nudge  55658ms  rounds=5 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=13033 tokens_out=294
+[PASS] preservar_vecino_2       zen:qwen4             59303ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=13125 tokens_out=289
+[PASS] fix_dos_errores_una_linea zen:qwen4            118185ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=24388 tokens_out=519
+[PASS] fix_dos_errores_una_linea zen:qwen4+ablate:no-repeat-nudge 230138ms  rounds=9 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=27136 tokens_out=516
+[PASS] localizar_y_editar_archivo_largo zen:qwen4             60171ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=10984 tokens_out=260
+[PASS] localizar_y_editar_archivo_largo zen:qwen4+ablate:no-repeat-nudge  78756ms  rounds=4 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=15574 tokens_out=399
+[PASS] agregar_metodo_a_impl_existente zen:qwen4             60898ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=13296 tokens_out=364
+[PASS] agregar_metodo_a_impl_existente zen:qwen4+ablate:no-repeat-nudge  61278ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=13296 tokens_out=375
+[PASS] mover_item_a_modulo_nuevo zen:qwen4             86526ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=22107 tokens_out=683
+[PASS] mover_item_a_modulo_nuevo zen:qwen4+ablate:no-repeat-nudge  96933ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=22107 tokens_out=726
+[PASS] cambio_coordinado_dos_archivos zen:qwen4+ablate:no-repeat-nudge  83193ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=23049 tokens_out=615
+[PASS] cambio_coordinado_dos_archivos zen:qwen4             82273ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=23049 tokens_out=611
+[PASS] borrar_bloque_deprecado  zen:qwen4            157641ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=29209 tokens_out=1230
+[PASS] borrar_bloque_deprecado  zen:qwen4+ablate:no-repeat-nudge 146232ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=29209 tokens_out=1176
+[PASS] mover_almacen_completo   zen:qwen4            228531ms  rounds=7 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=28800 tokens_out=1423
+[PASS] mover_almacen_completo   zen:qwen4+ablate:no-repeat-nudge 289180ms  rounds=8 tool_calls=9  schema_fail=0  exec_fail=0  denied=0  tokens_in=32649 tokens_out=1621
+[PASS] tres_archivos_coordinados zen:qwen4+ablate:no-repeat-nudge 202828ms  rounds=7 tool_calls=9  schema_fail=0  exec_fail=0  denied=0  tokens_in=23759 tokens_out=856
+[PASS] tres_archivos_coordinados zen:qwen4            185010ms  rounds=7 tool_calls=9  schema_fail=0  exec_fail=0  denied=0  tokens_in=24969 tokens_out=1020
+[PASS] contar_metodos_de_almacen zen:qwen4+ablate:no-repeat-nudge  25595ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=5996 tokens_out=60
+[PASS] contar_metodos_de_almacen zen:qwen4             20467ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=4224 tokens_out=31
+[PASS] reportar_campo_de_item   zen:qwen4+ablate:no-repeat-nudge  18586ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=4212 tokens_out=33
+[PASS] reportar_campo_de_item   zen:qwen4             19041ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=4212 tokens_out=33
+[PASS] localizar_funcion_por_valor zen:qwen4             35054ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=7001 tokens_out=64
+[PASS] localizar_funcion_por_valor zen:qwen4+ablate:no-repeat-nudge  35280ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=7001 tokens_out=64
+[FAIL] editar_lote_25_lejano    zen:qwen4+ablate:no-repeat-nudge 900002ms  rounds=11 tool_calls=12  schema_fail=0  exec_fail=0  denied=0  tokens_in=118284 tokens_out=352 [Timeout] (error: task exceeded its time budget)
+[FAIL] editar_lote_25_lejano    zen:qwen4            271240ms  rounds=11 tool_calls=10  schema_fail=0  exec_fail=0  denied=0  tokens_in=67220 tokens_out=644 [AssertionMaxRounds]
+[FAIL] editar_lote_39_lejano    zen:qwen4+ablate:no-repeat-nudge 900005ms  rounds=12 tool_calls=12  schema_fail=0  exec_fail=0  denied=0  tokens_in=136259 tokens_out=351 [Timeout] (error: task exceeded its time budget)
+[PASS] editar_lote_39_lejano    zen:qwen4             74531ms  rounds=4 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=14892 tokens_out=380
+[PASS] borrar_2_funciones       zen:qwen4+ablate:no-repeat-nudge (rep 2)  56864ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=11555 tokens_out=472
+[PASS] borrar_2_funciones       zen:qwen4            (rep 2)  53229ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=11403 tokens_out=390
+[PASS] borrar_6_funciones       zen:qwen4+ablate:no-repeat-nudge (rep 2) 106772ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=18200 tokens_out=1121
+[PASS] borrar_6_funciones       zen:qwen4            (rep 2) 116894ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=18352 tokens_out=1215
+[PASS] borrar_12_funciones      zen:qwen4            (rep 2) 145597ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=22562 tokens_out=1596
+[PASS] borrar_12_funciones      zen:qwen4+ablate:no-repeat-nudge (rep 2) 151664ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=22606 tokens_out=1606
+[PASS] borrar_20_funciones      zen:qwen4+ablate:no-repeat-nudge (rep 2) 126526ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=1  denied=0  tokens_in=20311 tokens_out=1119
+[PASS] borrar_20_funciones      zen:qwen4            (rep 2) 137276ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=26220 tokens_out=1170
+[PASS] borrar_30_funciones      zen:qwen4            (rep 2) 220272ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=35867 tokens_out=1268
+[PASS] borrar_30_funciones      zen:qwen4+ablate:no-repeat-nudge (rep 2) 161488ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=30219 tokens_out=1367
+[PASS] mover_1_funciones        zen:qwen4+ablate:no-repeat-nudge (rep 2)  87805ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=18187 tokens_out=502
+[PASS] mover_1_funciones        zen:qwen4            (rep 2)  70242ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=18157 tokens_out=512
+[PASS] mover_3_funciones        zen:qwen4+ablate:no-repeat-nudge (rep 2)  91346ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=19265 tokens_out=854
+[PASS] mover_3_funciones        zen:qwen4            (rep 2)  94609ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=19295 tokens_out=858
+[PASS] mover_8_funciones        zen:qwen4            (rep 2) 145130ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=21919 tokens_out=1508
+[PASS] mover_8_funciones        zen:qwen4+ablate:no-repeat-nudge (rep 2) 129376ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=21098 tokens_out=1462
+[PASS] editar_lote_3_temprano   zen:qwen4+ablate:no-repeat-nudge (rep 2) 102001ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=17531 tokens_out=252
+[PASS] editar_lote_3_temprano   zen:qwen4            (rep 2)  73241ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=17531 tokens_out=253
+[PASS] editar_lote_17_medio     zen:qwen4            (rep 2)  78221ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=23662 tokens_out=330
+[PASS] editar_lote_17_medio     zen:qwen4+ablate:no-repeat-nudge (rep 2)  99499ms  rounds=5 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=25625 tokens_out=350
+[FAIL] editar_lote_34_tarde     zen:qwen4            (rep 2) 389437ms  rounds=14 tool_calls=13  schema_fail=0  exec_fail=0  denied=0  tokens_in=79793 tokens_out=855 [AssertionMaxRounds]
+[FAIL] editar_lote_34_tarde     zen:qwen4+ablate:no-repeat-nudge (rep 2) 900005ms  rounds=11 tool_calls=12  schema_fail=0  exec_fail=0  denied=0  tokens_in=116227 tokens_out=351 [Timeout] (error: task exceeded its time budget)
+[PASS] renombrar_campo_2_usos   zen:qwen4            (rep 2) 169811ms  rounds=9 tool_calls=10  schema_fail=0  exec_fail=1  denied=0  tokens_in=27480 tokens_out=870
+[PASS] renombrar_campo_2_usos   zen:qwen4+ablate:no-repeat-nudge (rep 2) 196126ms  rounds=10 tool_calls=11  schema_fail=0  exec_fail=1  denied=0  tokens_in=33610 tokens_out=860
+[PASS] renombrar_campo_5_usos   zen:qwen4            (rep 2) 125859ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=19405 tokens_out=1334
+[PASS] renombrar_campo_5_usos   zen:qwen4+ablate:no-repeat-nudge (rep 2) 148362ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=19405 tokens_out=1339
+[PASS] renombrar_campo_10_usos  zen:qwen4            (rep 2) 129095ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=21556 tokens_out=1460
+[PASS] renombrar_campo_10_usos  zen:qwen4+ablate:no-repeat-nudge (rep 2) 134705ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=21556 tokens_out=1461
+[PASS] arreglar_1_errores       zen:qwen4+ablate:no-repeat-nudge (rep 2)  35538ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=7029 tokens_out=163
+[PASS] arreglar_1_errores       zen:qwen4            (rep 2)  36320ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=7056 tokens_out=180
+[PASS] arreglar_2_errores       zen:qwen4+ablate:no-repeat-nudge (rep 2) 135427ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=21846 tokens_out=648
+[PASS] arreglar_2_errores       zen:qwen4            (rep 2) 134806ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=22007 tokens_out=536
+[PASS] arreglar_3_errores       zen:qwen4            (rep 2) 312844ms  rounds=10 tool_calls=12  schema_fail=0  exec_fail=2  denied=0  tokens_in=36145 tokens_out=1108
+[PASS] arreglar_3_errores       zen:qwen4+ablate:no-repeat-nudge (rep 2) 249337ms  rounds=9 tool_calls=11  schema_fail=0  exec_fail=2  denied=0  tokens_in=31645 tokens_out=1084
+[PASS] arreglar_4_errores       zen:qwen4+ablate:no-repeat-nudge (rep 2) 261953ms  rounds=10 tool_calls=14  schema_fail=0  exec_fail=2  denied=0  tokens_in=38800 tokens_out=1107
+[PASS] arreglar_4_errores       zen:qwen4            (rep 2) 473774ms  rounds=9 tool_calls=14  schema_fail=0  exec_fail=3  denied=0  tokens_in=39285 tokens_out=2146
+[PASS] preservar_vecino_0       zen:qwen4+ablate:no-repeat-nudge (rep 2)  45625ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=9161 tokens_out=242
+[PASS] preservar_vecino_0       zen:qwen4            (rep 2)  45786ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=9161 tokens_out=229
+[PASS] preservar_vecino_1       zen:qwen4            (rep 2)  52778ms  rounds=5 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=12921 tokens_out=245
+[PASS] preservar_vecino_1       zen:qwen4+ablate:no-repeat-nudge (rep 2)  44203ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=8992 tokens_out=206
+[PASS] preservar_vecino_2       zen:qwen4            (rep 2)  44376ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=9073 tokens_out=242
+[PASS] preservar_vecino_2       zen:qwen4+ablate:no-repeat-nudge (rep 2)  54345ms  rounds=5 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=12994 tokens_out=282
+[PASS] fix_dos_errores_una_linea zen:qwen4            (rep 2) 112350ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=0  denied=0  tokens_in=25425 tokens_out=718
+[PASS] fix_dos_errores_una_linea zen:qwen4+ablate:no-repeat-nudge (rep 2) 110199ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=23779 tokens_out=527
+[PASS] localizar_y_editar_archivo_largo zen:qwen4+ablate:no-repeat-nudge (rep 2)  55162ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=10993 tokens_out=263
+[PASS] localizar_y_editar_archivo_largo zen:qwen4            (rep 2)  51522ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=10993 tokens_out=258
+[PASS] agregar_metodo_a_impl_existente zen:qwen4+ablate:no-repeat-nudge (rep 2)  63708ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=13305 tokens_out=379
+[PASS] agregar_metodo_a_impl_existente zen:qwen4            (rep 2)  71737ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=13305 tokens_out=372
+[PASS] mover_item_a_modulo_nuevo zen:qwen4+ablate:no-repeat-nudge (rep 2)  91112ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=22124 tokens_out=703
+[PASS] mover_item_a_modulo_nuevo zen:qwen4            (rep 2)  88665ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=22124 tokens_out=698
+[PASS] cambio_coordinado_dos_archivos zen:qwen4+ablate:no-repeat-nudge (rep 2) 102918ms  rounds=6 tool_calls=7  schema_fail=0  exec_fail=0  denied=0  tokens_in=21303 tokens_out=577
+[PASS] cambio_coordinado_dos_archivos zen:qwen4            (rep 2)  81440ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=22081 tokens_out=603
+[PASS] borrar_bloque_deprecado  zen:qwen4            (rep 2) 154399ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=29359 tokens_out=1254
+[PASS] borrar_bloque_deprecado  zen:qwen4+ablate:no-repeat-nudge (rep 2) 212723ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=29359 tokens_out=1291
+[PASS] mover_almacen_completo   zen:qwen4            (rep 2) 229899ms  rounds=7 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=28779 tokens_out=1465
+[PASS] mover_almacen_completo   zen:qwen4+ablate:no-repeat-nudge (rep 2) 754560ms  rounds=19 tool_calls=20  schema_fail=0  exec_fail=0  denied=0  tokens_in=82165 tokens_out=2076
+[PASS] tres_archivos_coordinados zen:qwen4+ablate:no-repeat-nudge (rep 2) 330456ms  rounds=9 tool_calls=12  schema_fail=0  exec_fail=0  denied=0  tokens_in=30980 tokens_out=1180
+[PASS] tres_archivos_coordinados zen:qwen4            (rep 2) 146122ms  rounds=6 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=21668 tokens_out=873
+[PASS] contar_metodos_de_almacen zen:qwen4            (rep 2)  24059ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=4226 tokens_out=31
+[PASS] contar_metodos_de_almacen zen:qwen4+ablate:no-repeat-nudge (rep 2)  21314ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=4226 tokens_out=61
+[PASS] reportar_campo_de_item   zen:qwen4            (rep 2)  19577ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=4214 tokens_out=33
+[PASS] reportar_campo_de_item   zen:qwen4+ablate:no-repeat-nudge (rep 2)  12711ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=3506 tokens_out=32
+[PASS] localizar_funcion_por_valor zen:qwen4            (rep 2)  58803ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=7006 tokens_out=64
+[PASS] localizar_funcion_por_valor zen:qwen4+ablate:no-repeat-nudge (rep 2)  63927ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=7006 tokens_out=349
+[FAIL] editar_lote_25_lejano    zen:qwen4            (rep 2) 364130ms  rounds=12 tool_calls=12  schema_fail=0  exec_fail=0  denied=0  tokens_in=72880 tokens_out=727 [AssertionMaxRounds]
+[FAIL] editar_lote_25_lejano    zen:qwen4+ablate:no-repeat-nudge (rep 2) 900004ms  rounds=11 tool_calls=11  schema_fail=0  exec_fail=0  denied=0  tokens_in=120688 tokens_out=323 [Timeout] (error: task exceeded its time budget)
+[PASS] editar_lote_39_lejano    zen:qwen4            (rep 2) 205942ms  rounds=8 tool_calls=7  schema_fail=0  exec_fail=0  denied=0  tokens_in=53568 tokens_out=503
+[FAIL] editar_lote_39_lejano    zen:qwen4+ablate:no-repeat-nudge (rep 2) 900003ms  rounds=12 tool_calls=12  schema_fail=0  exec_fail=0  denied=0  tokens_in=136579 tokens_out=352 [Timeout] (error: task exceeded its time budget)
+[PASS] borrar_2_funciones       zen:qwen4+ablate:no-repeat-nudge (rep 3)  74443ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=11573 tokens_out=466
+[PASS] borrar_2_funciones       zen:qwen4            (rep 3)  56965ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=11573 tokens_out=470
+[PASS] borrar_6_funciones       zen:qwen4+ablate:no-repeat-nudge (rep 3) 106028ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=18243 tokens_out=1121
+[PASS] borrar_6_funciones       zen:qwen4            (rep 3)  85233ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=13757 tokens_out=734
+[PASS] borrar_12_funciones      zen:qwen4            (rep 3) 148149ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=22564 tokens_out=1663
+[PASS] borrar_12_funciones      zen:qwen4+ablate:no-repeat-nudge (rep 3) 139885ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=25167 tokens_out=1200
+[PASS] borrar_20_funciones      zen:qwen4            (rep 3) 147545ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=26261 tokens_out=1218
+[PASS] borrar_20_funciones      zen:qwen4+ablate:no-repeat-nudge (rep 3) 141799ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=26333 tokens_out=1172
+[PASS] borrar_30_funciones      zen:qwen4+ablate:no-repeat-nudge (rep 3) 256925ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=36396 tokens_out=1289
+[PASS] borrar_30_funciones      zen:qwen4            (rep 3) 168488ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=30311 tokens_out=1391
+[PASS] mover_1_funciones        zen:qwen4+ablate:no-repeat-nudge (rep 3)  78719ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=15082 tokens_out=508
+[PASS] mover_1_funciones        zen:qwen4            (rep 3)  77838ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=18182 tokens_out=515
+[PASS] mover_3_funciones        zen:qwen4+ablate:no-repeat-nudge (rep 3)  92890ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=19079 tokens_out=795
+[PASS] mover_3_funciones        zen:qwen4            (rep 3)  92316ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=19109 tokens_out=790
+[PASS] mover_8_funciones        zen:qwen4            (rep 3) 139237ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=21608 tokens_out=1488
+[PASS] mover_8_funciones        zen:qwen4+ablate:no-repeat-nudge (rep 3) 129305ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=21093 tokens_out=1425
+[PASS] editar_lote_3_temprano   zen:qwen4+ablate:no-repeat-nudge (rep 3) 145220ms  rounds=5 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=25777 tokens_out=346
+[PASS] editar_lote_3_temprano   zen:qwen4            (rep 3)  90377ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=17654 tokens_out=290
+[PASS] editar_lote_17_medio     zen:qwen4            (rep 3)  96582ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=17662 tokens_out=299
+[PASS] editar_lote_17_medio     zen:qwen4+ablate:no-repeat-nudge (rep 3)  73652ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=17662 tokens_out=261
+[PASS] editar_lote_34_tarde     zen:qwen4            (rep 3) 112338ms  rounds=5 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=24547 tokens_out=304
+[PASS] editar_lote_34_tarde     zen:qwen4+ablate:no-repeat-nudge (rep 3)  91581ms  rounds=4 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=20573 tokens_out=354
+[PASS] renombrar_campo_2_usos   zen:qwen4            (rep 3) 170744ms  rounds=9 tool_calls=10  schema_fail=0  exec_fail=1  denied=0  tokens_in=27735 tokens_out=914
+[PASS] renombrar_campo_2_usos   zen:qwen4+ablate:no-repeat-nudge (rep 3) 163543ms  rounds=9 tool_calls=10  schema_fail=0  exec_fail=1  denied=0  tokens_in=27735 tokens_out=898
+[PASS] renombrar_campo_5_usos   zen:qwen4+ablate:no-repeat-nudge (rep 3) 124347ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=19460 tokens_out=1329
+[PASS] renombrar_campo_5_usos   zen:qwen4            (rep 3) 126349ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=19460 tokens_out=1324
+[PASS] renombrar_campo_10_usos  zen:qwen4            (rep 3) 143260ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=21636 tokens_out=1457
+[PASS] renombrar_campo_10_usos  zen:qwen4+ablate:no-repeat-nudge (rep 3) 140240ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=1  tokens_in=21636 tokens_out=1468
+[PASS] arreglar_1_errores       zen:qwen4+ablate:no-repeat-nudge (rep 3)  65617ms  rounds=4 tool_calls=4  schema_fail=0  exec_fail=1  denied=0  tokens_in=10578 tokens_out=244
+[PASS] arreglar_1_errores       zen:qwen4            (rep 3)  38285ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=7034 tokens_out=152
+[PASS] arreglar_2_errores       zen:qwen4+ablate:no-repeat-nudge (rep 3) 176187ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=22459 tokens_out=624
+[PASS] arreglar_2_errores       zen:qwen4            (rep 3) 116459ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=19946 tokens_out=614
+[PASS] arreglar_3_errores       zen:qwen4            (rep 3) 304369ms  rounds=10 tool_calls=12  schema_fail=0  exec_fail=2  denied=0  tokens_in=38384 tokens_out=1002
+[PASS] arreglar_3_errores       zen:qwen4+ablate:no-repeat-nudge (rep 3) 285263ms  rounds=10 tool_calls=12  schema_fail=0  exec_fail=2  denied=0  tokens_in=36208 tokens_out=999
+[PASS] arreglar_4_errores       zen:qwen4+ablate:no-repeat-nudge (rep 3) 415884ms  rounds=12 tool_calls=17  schema_fail=0  exec_fail=3  denied=0  tokens_in=49710 tokens_out=1219
+[PASS] arreglar_4_errores       zen:qwen4            (rep 3) 463957ms  rounds=12 tool_calls=17  schema_fail=0  exec_fail=3  denied=0  tokens_in=50360 tokens_out=1213
+[PASS] preservar_vecino_0       zen:qwen4            (rep 3)  46262ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=9161 tokens_out=226
+[PASS] preservar_vecino_0       zen:qwen4+ablate:no-repeat-nudge (rep 3)  43224ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=9161 tokens_out=226
+[PASS] preservar_vecino_1       zen:qwen4+ablate:no-repeat-nudge (rep 3)  42431ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=8992 tokens_out=205
+[PASS] preservar_vecino_1       zen:qwen4            (rep 3)  39705ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=8992 tokens_out=215
+[PASS] preservar_vecino_2       zen:qwen4+ablate:no-repeat-nudge (rep 3)  62901ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=13406 tokens_out=358
+[PASS] preservar_vecino_2       zen:qwen4            (rep 3)  45975ms  rounds=4 tool_calls=4  schema_fail=0  exec_fail=0  denied=0  tokens_in=9184 tokens_out=270
+[PASS] fix_dos_errores_una_linea zen:qwen4+ablate:no-repeat-nudge (rep 3) 123887ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=24589 tokens_out=532
+[PASS] fix_dos_errores_una_linea zen:qwen4            (rep 3) 118743ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=1  denied=0  tokens_in=24090 tokens_out=550
+[PASS] localizar_y_editar_archivo_largo zen:qwen4            (rep 3)  79376ms  rounds=5 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=21289 tokens_out=403
+[PASS] localizar_y_editar_archivo_largo zen:qwen4+ablate:no-repeat-nudge (rep 3)  55640ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=10993 tokens_out=262
+[PASS] agregar_metodo_a_impl_existente zen:qwen4            (rep 3)  63130ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=13305 tokens_out=366
+[PASS] agregar_metodo_a_impl_existente zen:qwen4+ablate:no-repeat-nudge (rep 3)  60248ms  rounds=4 tool_calls=3  schema_fail=0  exec_fail=0  denied=0  tokens_in=13305 tokens_out=373
+[PASS] mover_item_a_modulo_nuevo zen:qwen4            (rep 3) 418384ms  rounds=10 tool_calls=12  schema_fail=0  exec_fail=0  denied=0  tokens_in=48113 tokens_out=1593
+[PASS] mover_item_a_modulo_nuevo zen:qwen4+ablate:no-repeat-nudge (rep 3)  88878ms  rounds=6 tool_calls=5  schema_fail=0  exec_fail=0  denied=0  tokens_in=22124 tokens_out=685
+[PASS] cambio_coordinado_dos_archivos zen:qwen4            (rep 3)  96201ms  rounds=5 tool_calls=7  schema_fail=0  exec_fail=0  denied=0  tokens_in=16894 tokens_out=549
+[PASS] cambio_coordinado_dos_archivos zen:qwen4+ablate:no-repeat-nudge (rep 3)  79163ms  rounds=5 tool_calls=6  schema_fail=0  exec_fail=0  denied=0  tokens_in=18461 tokens_out=551
+[PASS] borrar_bloque_deprecado  zen:qwen4+ablate:no-repeat-nudge (rep 3) 157366ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=29359 tokens_out=1201
+[PASS] borrar_bloque_deprecado  zen:qwen4            (rep 3) 161671ms  rounds=6 tool_calls=6  schema_fail=0  exec_fail=1  denied=0  tokens_in=29359 tokens_out=1239
+[PASS] mover_almacen_completo   zen:qwen4            (rep 3) 263703ms  rounds=6 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=25043 tokens_out=1490
+[PASS] mover_almacen_completo   zen:qwen4+ablate:no-repeat-nudge (rep 3) 263186ms  rounds=7 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=28779 tokens_out=1513
+[PASS] tres_archivos_coordinados zen:qwen4            (rep 3) 152162ms  rounds=6 tool_calls=9  schema_fail=0  exec_fail=0  denied=0  tokens_in=21781 tokens_out=1028
+[PASS] tres_archivos_coordinados zen:qwen4+ablate:no-repeat-nudge (rep 3) 158874ms  rounds=6 tool_calls=9  schema_fail=0  exec_fail=0  denied=0  tokens_in=21744 tokens_out=1094
+[PASS] contar_metodos_de_almacen zen:qwen4+ablate:no-repeat-nudge (rep 3)  33960ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=4226 tokens_out=31
+[PASS] contar_metodos_de_almacen zen:qwen4            (rep 3)  33778ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=4226 tokens_out=31
+[PASS] reportar_campo_de_item   zen:qwen4            (rep 3)  22101ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=4214 tokens_out=33
+[PASS] reportar_campo_de_item   zen:qwen4+ablate:no-repeat-nudge (rep 3)  17881ms  rounds=2 tool_calls=1  schema_fail=0  exec_fail=0  denied=0  tokens_in=4214 tokens_out=33
+[PASS] localizar_funcion_por_valor zen:qwen4+ablate:no-repeat-nudge (rep 3)  36247ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=7006 tokens_out=64
+[PASS] localizar_funcion_por_valor zen:qwen4            (rep 3)  41901ms  rounds=3 tool_calls=2  schema_fail=0  exec_fail=0  denied=0  tokens_in=7006 tokens_out=64
+[PASS] editar_lote_25_lejano    zen:qwen4            (rep 3) 251141ms  rounds=8 tool_calls=8  schema_fail=0  exec_fail=0  denied=0  tokens_in=55544 tokens_out=525
+[FAIL] editar_lote_25_lejano    zen:qwen4+ablate:no-repeat-nudge (rep 3) 900001ms  rounds=12 tool_calls=13  schema_fail=0  exec_fail=0  denied=0  tokens_in=119150 tokens_out=383 [Timeout] (error: task exceeded its time budget)
+[PASS] editar_lote_39_lejano    zen:qwen4            (rep 3) 168373ms  rounds=7 tool_calls=7  schema_fail=0  exec_fail=0  denied=0  tokens_in=51796 tokens_out=492
+[FAIL] editar_lote_39_lejano    zen:qwen4+ablate:no-repeat-nudge (rep 3) 900006ms  rounds=11 tool_calls=11  schema_fail=0  exec_fail=0  denied=0  tokens_in=120688 tokens_out=323 [Timeout] (error: task exceeded its time budget)
+
+== Comparación por backend ==
+backend                  pass_rate[95%CI]   strict avg_rounds       avg_ms  median_ms     avg_tok_in      avg_tok_out       schema_fail      exec_fail     denied  harness_err   rescues   escalat   compact   sumfall   cost_usd
+zen:qwen4+ablate:no-repeat-nudge  94/102 [85,96]%   94/102      6.2       187194     109214          28533              703                 0             41          6            0         0         0         0         0          -
+zen:qwen4                 98/102 [90,98]%   98/102      6.0       133162     112344          23248              733                 0             40          5            0         0         0         0         0          -
+
+== Confiabilidad pass^k (tau-bench: k intentos, TODOS pasan) ==
+zen:qwen4+ablate:no-repeat-nudge k=2 91.2%  k=3 91.2%
+zen:qwen4                k=2 94.1%  k=3 94.1%
+
+== Estabilidad por ítem (robusto / frágil, sobre repeticiones) ==
+backend                    robusto    frágil   robusto-mal    robusta      media    optimista     suerte
+zen:qwen4+ablate:no-repeat-nudge     31/34      1/34          2/34      0.912      0.922        0.941       0.01
+zen:qwen4                    32/34      2/34          0/34      0.941      0.961        1.000       0.02
+(robusto = pasa en TODAS las repeticiones; 'suerte' = fracción de lo acreditado por la media que no sobrevive a repetir. Un delta de A/B menor que la banda robusta→optimista no es interpretable.)
+
+== Comparación pareada vs control 'zen:qwen4+ablate:no-repeat-nudge' (McNemar exacto + Holm) ==
+zen:qwen4                pares=102  solo-control=0   solo-brazo=4   p=0.1250 p_holm=0.1250
+(* p_holm < 0.05; solo los pares discordantes llevan información — 'solo-brazo' > 'solo-control' favorece al brazo)
+
+== Comparación por skill ==
+backend                  skill                pass_rate avg_rounds     avg_ms  median_ms avg_tok_out   rescues   escalat   compact   sumfall   cost_usd
+zen:qwen4+ablate:no-repeat-nudge escalera_borrado         15/15      5.8     133716     126526        1051         0         0         0         0          -
+zen:qwen4+ablate:no-repeat-nudge escalera_movimiento        9/9      5.9     102272      92890         943         0         0         0         0          -
+zen:qwen4+ablate:no-repeat-nudge localizacion              7/15      8.1     523381     900001         324         0         0         0         0          -
+zen:qwen4+ablate:no-repeat-nudge consistencia               9/9      7.2     152865     140240        1221         0         0         0         0          -
+zen:qwen4+ablate:no-repeat-nudge escalera_errores         12/12      7.6     195647     211489         757         0         0         0         0          -
+zen:qwen4+ablate:no-repeat-nudge preservacion               9/9      4.3      47915      44203         250         0         0         0         0          -
+zen:qwen4+ablate:no-repeat-nudge piso                       6/6      5.7     108964      94478         416         0         0         0         0          -
+zen:qwen4+ablate:no-repeat-nudge banda                    12/12      5.4     103646      89995         721         0         0         0         0          -
+zen:qwen4+ablate:no-repeat-nudge techo                      6/6      9.3     333181     276183        1390         0         0         0         0          -
+zen:qwen4+ablate:no-repeat-nudge lectura                    9/9      2.4      29500      25595          81         0         0         0         0          -
+zen:qwen4                escalera_borrado         15/15      5.7     127145     138455        1091         0         0         0         0          -
+zen:qwen4                escalera_movimiento        9/9      5.9     100924      92316         938         0         0         0         0          -
+zen:qwen4                localizacion             11/15      7.7     194017     168373         487         0         0         0         0          -
+zen:qwen4                consistencia               9/9      7.2     155554     143260        1211         0         0         0         0          -
+zen:qwen4                escalera_errores         12/12      7.3     208103     186304         804         0         0         0         0          -
+zen:qwen4                preservacion               9/9      4.2      46226      45786         238         0         0         0         0          -
+zen:qwen4                piso                       6/6      5.7      90058      95863         451         0         0         0         0          -
+zen:qwen4                banda                    12/12      5.8     126914      87596         797         0         0         0         0          -
+zen:qwen4                techo                      6/6      6.5     200904     206770        1216         0         0         0         0          -
+zen:qwen4                lectura                    9/9      2.3      30531      24059          43         0         0         0         0          -
+
+[salud del banco] sin ítems de discriminación anómala.
+
+Resultados JSON escritos en ab-repeat-nudge-qwen4-discriminating-2026-12-21.json

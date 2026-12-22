@@ -498,6 +498,54 @@ en prefill (~5×). Instalado en `nitro:~/.magnitude/` (sin sudo; agregó el PATH
 `~/.bashrc` y `~/.profile`); API en `127.0.0.1:10100/inference/v1`. Probable
 que rinda en máquinas con más RAM; en Nitro, `llama-server` es mejor.
 
+Agregados del 2026-12-18/21 (braze `f772f72`, llama.cpp `0e04b444` en
+`nitro:~/llama.cpp-qwen4`; mismo sweep, otro build: comparar con esa reserva):
+
+| Modelo | Config. del servidor | Pass | s/tarea |
+|---|---|---|---|
+| Qwen4-35B-A3B UD-Q3_K_XL, con palanca de llamadas repetidas | `-np 1 --cache-ram 0` | 98/102 (96 %) | 133 |
+| Qwen4-35B-A3B UD-Q3_K_XL, `+ablate:no-repeat-nudge` | `-np 1 --cache-ram 0` | 94/102 (92 %) | 187 |
+| Qwen4-35B-A3B UD-Q3_K_XL (braze `5c8fb3c`) | por defecto | 88/102 (86 %) | 336 |
+
+En `default.toml`: Qwen4 55/57 a 15,8 s/tarea (el más rápido medido);
+Nemotron Cascade-3-30B-A3B Q4_0 54/57 a 65,7 s/tarea. Datos:
+`docs/sweep-qwen4-*`, `docs/ab-repeat-nudge-qwen4-*`, `docs/sweep-cascade3-*`.
+
+- **Receta de `llama-server` para modelos que no caben enteros en Nitro:
+  `-np 1 --cache-ram 0`.** La caché de prompts en RAM (tope por defecto
+  8.192 MiB) y los 4 slots desalojan el modelo mapeado: con Qwen4 el prefill
+  real cayó a 30 tok/s y el decode a 8,4; con la receta suben a 121 y 15.
+  De 13 timeouts quedaron 8.
+- **Qwen4-35B-A3B** (Apache 2.0, 2026-12-04): 35B/3B activos + tabla de
+  n-gramas de 20B + MTP de 2B. Cada GGUF de Unsloth trae una segunda parte
+  fija de 11,5 GB (la tabla, que puede quedar en SSD); a 3 bits son
+  19,4 + 11,5 GB en `nitro:~/models/qwen4/`. Tool calling nativo limpio
+  (0 schema_fail, 0 rescates). Sus fallas restantes son tres tareas de
+  `localizacion` cuyo objetivo cae después de la primera página de 200
+  líneas: repite `read_file` sin `offset`.
+- **Palanca de llamadas repetidas** (`dispatch.rs`, `turn::RepeatState`,
+  interruptor `+ablate:no-repeat-nudge`): la 1.ª repetición idéntica se sirve
+  desde caché; desde la 2.ª, con el resultado aún en la ventana de
+  observaciones completas, va una nota corta (para `read_file`, con el
+  `offset` a usar); en la 3.ª, además, una `HarnessNote`
+  `repeated_call_loop`. Qwen4 ignoró 11-14 notas seguidas en el resultado de
+  la tool y solo reaccionó a la nota del harness. A/B pareado: 4 discordantes
+  a favor, 0 en contra, McNemar p = 0,125 (no confirmado; sin daño en las 34
+  tareas).
+- **Nemotron Cascade-3-30B-A3B** (Nvidia, OpenMDW 1.1, 2026-12-18),
+  cuantizado propio desde los pesos oficiales (`nitro:~/cascade3/preparar.sh`;
+  queda `~/models/cascade3/…Q4_0.gguf`). Sus matrices miden 2.688 y 1.856
+  columnas, no múltiplos de 256, así que los K-quants de 2-3 bits caen a
+  q4_0/q5_0: **Q3_K_M pesa más (19,85 GB) que Q4_0 (17,98 GB), que es el
+  piso**. Prefill real 34,6 tok/s en Nitro: no viable para la discriminante
+  (no se corrió).
+- **Muse Glimmer 1.5 30B** (Meta, Apache 2.0, 2026-12-10): DENSO, pensado
+  para GPU de 24 GB. No se midió; en Nitro se espera 1-2 tok/s.
+- Compilar llama.cpp reciente en Nitro (nvcc 12.4 + GCC 13) exige
+  `-DCMAKE_CUDA_FLAGS` con `-D_AMX{TILE,INT8,BF16,FP16,COMPLEX}INTRIN_H_INCLUDED`.
+- La IP de Nitro cambió a 192.168.1.9 (2026-12-21); la .8 la tiene el T430.
+  Usar el alias SSH `nitro`, no la IP.
+
 **Mejor modelo local hoy: Qwen3.5-9B por `llama-server`** (Q3_K_M: mismo pass
 rate que Q4_K_M a 1,8× la velocidad). El párrafo de más abajo que da a
 gpt-oss:20b como el mejor es de julio y se basaba en `default.toml`; en la
