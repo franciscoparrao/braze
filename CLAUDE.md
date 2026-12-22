@@ -178,7 +178,7 @@ compilar ≠ funcionar. Técnica pty reusable: responder `ESC[6n`,
 
 Regla operativa (2026-07-06, evidencia en PLAN.md): los sweeps de
 `braze-bench` corren contra el nodo LAN **Nitro**
-(`BRAZE_OLLAMA_BASE_URL=http://192.168.1.8:11434`; la IP es DHCP —
+(`BRAZE_OLLAMA_BASE_URL=http://<nitro>:11434`; la IP es DHCP —
 fijarla en el router sigue pendiente). **Regla nueva (2026-08-10):
 `--no-ollama-stop` SOLO para sweeps de un modelo único** — en un sweep
 multi-modelo sobre los 14Gi de Nitro, apilar residentes terminó en
@@ -543,8 +543,8 @@ Nemotron Cascade-3-30B-A3B Q4_0 54/57 a 65,7 s/tarea. Datos:
   para GPU de 24 GB. No se midió; en Nitro se espera 1-2 tok/s.
 - Compilar llama.cpp reciente en Nitro (nvcc 12.4 + GCC 13) exige
   `-DCMAKE_CUDA_FLAGS` con `-D_AMX{TILE,INT8,BF16,FP16,COMPLEX}INTRIN_H_INCLUDED`.
-- La IP de Nitro cambió a 192.168.1.9 (2026-12-21); la .8 la tiene el T430.
-  Usar el alias SSH `nitro`, no la IP.
+- La IP de Nitro es DHCP y cambió el 2026-12-21: usar el alias SSH `nitro` o
+  su nombre `.local`, nunca una IP fija.
 
 **Mejor modelo local hoy (2026-12-22): empate en calidad entre Qwen3.5-9B
 Q3_K_M y Qwen4-35B-A3B; Qwen3.5-9B sigue siendo el recomendado por velocidad.**
