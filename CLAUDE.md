@@ -546,14 +546,38 @@ Nemotron Cascade-3-30B-A3B Q4_0 54/57 a 65,7 s/tarea. Datos:
 - La IP de Nitro cambió a 192.168.1.9 (2026-12-21); la .8 la tiene el T430.
   Usar el alias SSH `nitro`, no la IP.
 
-**Mejor modelo local hoy: Qwen3.5-9B por `llama-server`** (Q3_K_M: mismo pass
-rate que Q4_K_M a 1,8× la velocidad). El párrafo de más abajo que da a
-gpt-oss:20b como el mejor es de julio y se basaba en `default.toml`; en la
-discriminante gpt-oss queda en ~74 % (75 % también como baseline de la
-re-corrida del Estudio 2, 2026-11-21). Gotchas: el camino de servicio pesa
-tanto como el modelo (Ornith 9B dio 4/102 por Ollama el 7-oct); y la
-discriminante ya se satura arriba (101/102), así que no separa a Qwen3.5-9B de
-un modelo mejor.
+**Mejor modelo local hoy (2026-12-22): empate en calidad entre Qwen3.5-9B
+Q3_K_M y Qwen4-35B-A3B; Qwen3.5-9B sigue siendo el recomendado por velocidad.**
+Medidos en el mismo build (braze `f772f72`, llama.cpp `0e04b444`, servidor
+`-np 1 --cache-ram 0`, A/B intercalado de la palanca de llamadas repetidas):
+
+| Modelo | Con palanca | `+ablate:no-repeat-nudge` | s/tarea (con palanca) |
+|---|---|---|---|
+| Qwen4-35B-A3B UD-Q3_K_XL | 98/102 | 94/102 | 133 |
+| Qwen3.5-9B Q3_K_M (unsloth) | 97/102 | 90/102 | 78 |
+
+El 100/102 de Qwen3.5-9B de octubre NO se replicó: el brazo de control, que es
+el comportamiento de entonces, dio 90 (14 celdas distintas de las de octubre;
+cambiaron el commit de braze, el llama.cpp y los flags del servidor, sin
+aislar cuál pesa). La palanca: Qwen4 0 vs 4 discordantes (p = 0,125) y
+Qwen3.5-9B 3 vs 10 (p = 0,092); juntos 3 vs 14 (p ≈ 0,013, calculado después
+de ver los datos: indicio, no confirmación). Datos:
+`docs/ab-repeat-nudge-qwen4-*` y `docs/ab-repeat-nudge-qwen35-9b-q3km-*`.
+Qwen3.5-9B cabe entero en los 6 GB de VRAM (prefill 580-745 tok/s) y es 1,7×
+más rápido. El párrafo de más abajo que da a gpt-oss:20b como el mejor es de
+julio y se basaba en `default.toml`; en la discriminante gpt-oss queda en
+~74 %. Gotchas: el camino de servicio pesa tanto como el modelo (Ornith 9B dio
+4/102 por Ollama el 7-oct); la discriminante se satura arriba y tiene un piso
+de ruido alto entre corridas, así que diferencias de 3-7 celdas entre lotes
+de distinto build no separan modelos.
+
+**Uso diario desde otra máquina (2026-12-22):** `llama-server` de Qwen3.5-9B
+en Nitro abierto a la LAN (`0.0.0.0:8094`, `--api-key-file
+~/.config/braze/nitro-key`, tmux `q35srv`; no sobrevive a un reinicio). En el
+T430: `~/bin/braze-qwen35 [chat --tui | run "…"]` (usa el nombre
+`franciscoparrao-Nitro-ANV15-51.local`). Un solo slot: una sesión interactiva
+y un sweep se estorban. En braze `shell_exec` es argv sin shell (ni heredoc ni
+`~`): la receta de guardado de contexto del T430 usa ruta absoluta y `--data`.
 
 ### Inkling 2 Mini (Thinking Machines, 2026-11-20) — en evaluación
 
